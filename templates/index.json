@@ -1,0 +1,228 @@
+{
+  "sections": {
+    "hero": {
+      "type": "dg-hero",
+      "settings": {
+        "heading": "Diamonds, grown for you",
+        "text": "Lab-grown diamond jewelry, made in India and delivered to your US door with duties already paid.",
+        "button": "Shop all jewelry",
+        "link": "shopify://collections/all",
+        "button_2": "Choose a shape",
+        "link_2": "#shapes"
+      }
+    },
+    "shapes": {
+      "type": "dg-shapes",
+      "settings": {
+        "heading": "Start with the shape"
+      },
+      "blocks": {
+        "shape-1": {
+          "type": "shape",
+          "settings": {
+            "title": "Round",
+            "cut": "0",
+            "link": "/search?type=product&q=round"
+          }
+        },
+        "shape-2": {
+          "type": "shape",
+          "settings": {
+            "title": "Oval",
+            "cut": "1",
+            "link": "/search?type=product&q=oval"
+          }
+        },
+        "shape-3": {
+          "type": "shape",
+          "settings": {
+            "title": "Emerald",
+            "cut": "5",
+            "link": "/search?type=product&q=emerald"
+          }
+        },
+        "shape-4": {
+          "type": "shape",
+          "settings": {
+            "title": "Pear",
+            "cut": "3",
+            "link": "/search?type=product&q=pear"
+          }
+        },
+        "shape-5": {
+          "type": "shape",
+          "settings": {
+            "title": "Cushion",
+            "cut": "2",
+            "link": "/search?type=product&q=cushion"
+          }
+        },
+        "shape-6": {
+          "type": "shape",
+          "settings": {
+            "title": "Marquise",
+            "cut": "4",
+            "link": "/search?type=product&q=marquise"
+          }
+        }
+      },
+      "block_order": [
+        "shape-1",
+        "shape-2",
+        "shape-3",
+        "shape-4",
+        "shape-5",
+        "shape-6"
+      ]
+    },
+    "products": {
+      "type": "dg-products",
+      "settings": {
+        "heading": "Pieces to start with",
+        "limit": 4
+      }
+    },
+    "carat": {
+      "type": "dg-carat",
+      "settings": {
+        "heading": "See the size before you choose",
+        "text": "Carat measures weight, not width. Move the slider to compare a round lab-grown diamond with a dime from your pocket.",
+        "button": "Shop round diamonds",
+        "link": "/search?type=product&q=round"
+      }
+    },
+    "categories": {
+      "type": "dg-categories",
+      "settings": {},
+      "blocks": {
+        "category-1": {
+          "type": "category",
+          "settings": {
+            "title": "Engagement rings",
+            "placeholder": "emerald"
+          }
+        },
+        "category-2": {
+          "type": "category",
+          "settings": {
+            "title": "Wedding bands",
+            "placeholder": "band"
+          }
+        },
+        "category-3": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "placeholder": "studs"
+          }
+        },
+        "category-4": {
+          "type": "category",
+          "settings": {
+            "title": "Bracelets",
+            "placeholder": "tennis"
+          }
+        }
+      },
+      "block_order": [
+        "category-1",
+        "category-2",
+        "category-3",
+        "category-4"
+      ]
+    },
+    "steps": {
+      "type": "dg-steps",
+      "settings": {
+        "heading": "From India to your door"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "You order in US dollars",
+            "text": "The price you see includes import duties. There is no customs bill on delivery."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "We make it",
+            "text": "Your ring size and metal are confirmed by email before work begins."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "It ships insured",
+            "text": "You get a tracking number, and an adult signs for the package."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "You have 30 days",
+            "text": "Not right? Send it back to our US return address. Engraved and custom pieces are final sale."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "faq": {
+      "type": "dg-faq",
+      "settings": {
+        "heading": "Good questions to ask a jeweler"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Is a lab-grown diamond a real diamond?",
+            "answer": "Yes. It is crystallized carbon with the same hardness and optical properties as a mined diamond. The difference is origin: ours are grown in a laboratory, not mined."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know what I am buying?",
+            "answer": "Center stones come with an IGI grading report that states the diamond is laboratory-grown and lists its cut, color, clarity and carat weight. You can check the report number on IGI's website."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Will it hold its resale value?",
+            "answer": "Plan on little resale value. Lab-grown diamond prices have fallen as supply has grown, so choose a piece because you want to wear it."
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Will I owe customs charges?",
+            "answer": "No. We ship with duties paid, so the total at checkout is the total you pay for delivery to a US address."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "shapes",
+    "products",
+    "carat",
+    "categories",
+    "steps",
+    "faq"
+  ]
+}

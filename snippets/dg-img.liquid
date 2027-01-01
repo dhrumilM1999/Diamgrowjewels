@@ -1,0 +1,22 @@
+{%- doc -%}
+  Merchant image if one is chosen, otherwise a bundled placeholder render.
+  @param {image} [image] - image chosen in the theme editor
+  @param {string} fallback - asset file name of the placeholder
+  @param {string} alt - alt text for the placeholder
+  @param {number} size - intrinsic width and height of the placeholder
+  @param {string} sizes - sizes attribute
+  @param {boolean} [eager] - true for the first image on the page
+{%- enddoc -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1500 | image_tag: loading: loading, fetchpriority: priority, sizes: sizes, widths: '360, 540, 750, 1000, 1500', class: 'dg-photo' }}
+{%- else -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt | escape }}" width="{{ size }}" height="{{ size }}" loading="{{ loading }}" fetchpriority="{{ priority }}">
+{%- endif -%}

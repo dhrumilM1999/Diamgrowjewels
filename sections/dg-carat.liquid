@@ -1,0 +1,30 @@
+<div class="dg dg-band dg-carat">
+  <div class="dg-carat-text">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+    <dg-carat>
+      <label for="Carat-{{ section.id }}">Carat weight</label>
+      <input id="Carat-{{ section.id }}" type="range" min="0.5" max="4" step="0.25" value="1.5">
+      <output for="Carat-{{ section.id }}"><b data-ct>1.50 ct</b> <span data-mm>about 7.4 mm across</span></output>
+    </dg-carat>
+    <a class="dg-btn dg-btn-green" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>
+  </div>
+  <div class="dg-scale" style="--mm:7.4">
+    <img src="{{ 'dg-cut0.webp' | asset_url }}" alt="Round diamond drawn to scale beside a US dime" width="480" height="480" loading="lazy">
+    <div class="dg-dime"><span>US dime<br>17.9 mm</span></div>
+  </div>
+</div>
+<script src="{{ 'dg-carat.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "DG carat size",
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See the size before you choose" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Shop round diamonds" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "DG carat size" }]
+}
+{% endschema %}

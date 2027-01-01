@@ -1,0 +1,49 @@
+{%- assign menu = section.settings.menu -%}
+{%- if section.settings.announcement != blank -%}
+  <p class="dg dg-announce">{{ section.settings.announcement | escape }}</p>
+{%- endif -%}
+<header class="dg dg-header">
+  <details class="dg-menu">
+    <summary aria-label="Menu"><span></span></summary>
+    <nav aria-label="Mobile">
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+      <a href="{{ routes.search_url }}">Search</a>
+      {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Account</a>{%- endif -%}
+    </nav>
+  </details>
+  <a class="dg-logo" href="{{ routes.root_url }}">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'eager', alt: shop.name }}
+    {%- else -%}
+      {{ section.settings.wordmark | default: shop.name | escape }}
+    {%- endif -%}
+  </a>
+  <nav class="dg-nav" aria-label="Main">
+    {%- for link in menu.links -%}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </nav>
+  <div class="dg-tools">
+    <a class="dg-wide" href="{{ routes.search_url }}">Search</a>
+    {%- if shop.customer_accounts_enabled -%}<a class="dg-wide" href="{{ routes.account_url }}">Account</a>{%- endif -%}
+    <a href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a>
+  </div>
+</header>
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ request.origin | json }}}
+</script>
+{% schema %}
+{
+  "name": "DG header",
+  "limit": 1,
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "wordmark", "label": "Name when there is no logo" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}
