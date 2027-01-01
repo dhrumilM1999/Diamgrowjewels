@@ -7,7 +7,9 @@
       "settings": {
         "announcement": "Duties and insured US delivery included in every price",
         "wordmark": "DiamGrow",
-        "menu": "dg-shop"
+        "menu": "dg-shop",
+        "cta": "Design your ring",
+        "cta_link": "/pages/design-ring"
       }
     }
   },

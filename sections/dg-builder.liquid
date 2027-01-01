@@ -1,0 +1,127 @@
+<div class="dg dg-builder" id="design" data-ring-root>
+  <div class="dg-stage">
+    <dg-ring3d data-save>
+      <canvas tabindex="0" role="img" aria-label="Your ring in 3D. Use the arrow keys to turn it and plus or minus to zoom."></canvas>
+      <div class="dg-flat">{%- render 'dg-img', fallback: 'dg-oval.webp', alt: '', size: 900, sizes: '(max-width: 989px) 100vw, 55vw' -%}<p>This device cannot show the 3D ring. You can still choose your options and ask for a price.</p></div>
+    </dg-ring3d>
+    <div class="dg-views">
+      <button type="button" data-view="hand">Ring</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button>
+      <button type="button" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button type="button" data-zoom="1.25" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div class="dg-bench">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.text | escape }}</p>
+    {%- form 'contact', id: 'DgDesign' -%}
+      {%- if form.posted_successfully? -%}<p class="dg-ok" role="status">{{ section.settings.thanks | escape }}</p>{%- endif -%}
+      {%- if form.errors -%}<div class="dg-bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <input type="hidden" name="contact[Request type]" value="Ring design">
+      <input type="hidden" name="contact[body]" value="Ring design" data-ring-summary>
+      <input type="hidden" name="contact[Design link]" value="" data-ring-url>
+      <fieldset class="dg-pick dg-pick-icons"><legend>Stone shape</legend>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Round"><i data-cut="Round"></i><span>Round</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Oval" checked><i data-cut="Oval"></i><span>Oval</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Cushion"><i data-cut="Cushion"></i><span>Cushion</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Emerald"><i data-cut="Emerald"></i><span>Emerald</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Radiant"><i data-cut="Radiant"></i><span>Radiant</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Princess"><i data-cut="Princess"></i><span>Princess</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Pear"><i data-cut="Pear"></i><span>Pear</span></label>
+        <label><input type="radio" name="contact[Shape]" data-ring="shape" value="Marquise"><i data-cut="Marquise"></i><span>Marquise</span></label>
+      </fieldset>
+      <fieldset class="dg-pick "><legend>Stone</legend>
+        <label><input type="radio" name="contact[Stone]" data-ring="stone" value="Lab-grown diamond" checked><span>Lab-grown diamond</span></label>
+        <label><input type="radio" name="contact[Stone]" data-ring="stone" value="Moissanite"><span>Moissanite</span></label>
+      </fieldset>
+      <div class="dg-pick">
+        <label for="DgCarat">Stone size <output for="DgCarat"><b data-ring-carat>2.0 ct</b> <span data-ring-mm></span></output></label>
+        <input id="DgCarat" type="range" name="contact[Carat]" data-ring="carat" min="0.5" max="5" step="0.25" value="2">
+        <p class="dg-fine">Sizes are for a diamond of this weight. Moissanite is matched in millimeters.</p>
+      </div>
+      <fieldset class="dg-pick "><legend>Metal</legend>
+        <label><input type="radio" name="contact[Metal]" data-ring="metal" value="Sterling silver"><i class="dg-dot" style="--c:#d9d8d4"></i><span>Silver</span></label>
+        <label><input type="radio" name="contact[Metal]" data-ring="metal" value="14K yellow gold" checked><i class="dg-dot" style="--c:#d9a94e"></i><span>Yellow gold</span></label>
+        <label><input type="radio" name="contact[Metal]" data-ring="metal" value="14K white gold"><i class="dg-dot" style="--c:#c4c1b9"></i><span>White gold</span></label>
+        <label><input type="radio" name="contact[Metal]" data-ring="metal" value="14K rose gold"><i class="dg-dot" style="--c:#d69a80"></i><span>Rose gold</span></label>
+        <label><input type="radio" name="contact[Metal]" data-ring="metal" value="Platinum"><i class="dg-dot" style="--c:#a9abad"></i><span>Platinum</span></label>
+      </fieldset>
+      <fieldset class="dg-pick "><legend>Setting</legend>
+        <label><input type="radio" name="contact[Setting]" data-ring="setting" value="Four prongs" checked><span>Four prongs</span></label>
+        <label><input type="radio" name="contact[Setting]" data-ring="setting" value="Six prongs"><span>Six prongs</span></label>
+        <label><input type="radio" name="contact[Setting]" data-ring="setting" value="Bezel"><span>Bezel</span></label>
+        <label><input type="radio" name="contact[Setting]" data-ring="setting" value="Halo"><span>Halo</span></label>
+        <label><input type="radio" name="contact[Setting]" data-ring="setting" value="Three stones"><span>Three stones</span></label>
+      </fieldset>
+      <fieldset class="dg-pick "><legend>Band</legend>
+        <label><input type="radio" name="contact[Band]" data-ring="band" value="Classic" checked><span>Classic</span></label>
+        <label><input type="radio" name="contact[Band]" data-ring="band" value="Tapered"><span>Tapered</span></label>
+        <label><input type="radio" name="contact[Band]" data-ring="band" value="Stone-set"><span>Stone-set</span></label>
+        <label><input type="radio" name="contact[Band]" data-ring="band" value="Twisted"><span>Twisted</span></label>
+      </fieldset>
+      <div class="dg-two">
+        <div><label for="DgSize">Ring size (US)</label><select id="DgSize" name="contact[Ring size]" data-ring="size">
+          {%- for n in (6..24) -%}{%- assign size = n | divided_by: 2.0 | append: '' | replace: '.0', '' -%}<option value="{{ size }}"{% if size == '6' %} selected{% endif %}>{{ size }}</option>{%- endfor -%}
+        </select></div>
+        <div><label for="DgWords">Engraving inside</label><input id="DgWords" name="contact[Engraving]" data-ring="words" maxlength="20" autocomplete="off" placeholder="Up to 20 characters">
+          <p class="dg-fine" data-ring-nowords hidden>A twisted band has no smooth side to engrave.</p></div>
+      </div>
+      <a class="dg-link" href="/pages/ring-size">Find your size</a>
+      <div class="dg-tools-row"><button type="button" data-do="surprise">Surprise me</button><button type="button" data-do="copy">Copy link</button><button type="button" data-do="picture">Save picture</button><span role="status" data-ring-say></span></div>
+
+      <div class="dg-send">
+        <h2>{{ section.settings.send_heading | escape }}</h2>
+        <p data-ring-summary></p>
+        <div class="dg-two">
+          <div><label for="DgName">Name</label><input id="DgName" name="contact[name]" autocomplete="name" required value="{{ form.name | escape }}"></div>
+          <div><label for="DgEmail">Email</label><input id="DgEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}"></div>
+        </div>
+        <label for="DgNotes">Anything to add?</label><textarea id="DgNotes" name="contact[Notes]" rows="3"></textarea>
+        <button class="dg-btn dg-btn-dark" type="submit">Ask for a price</button>
+        <p class="dg-fine">{{ section.settings.note | escape }}</p>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+<script src="{{ 'dg-ring3d.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "DG ring builder",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Design your ring"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Choose each part and turn the ring to see it from every side."
+    },
+    {
+      "type": "text",
+      "id": "send_heading",
+      "label": "Form heading",
+      "default": "Get a price for this ring"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under the button",
+      "default": "The 3D ring shows the style. We send a drawing and a price before anything is made."
+    },
+    {
+      "type": "text",
+      "id": "thanks",
+      "label": "Message after sending",
+      "default": "Thank you. We have your design and will reply by email with a price."
+    }
+  ],
+  "presets": [
+    {
+      "name": "DG ring builder"
+    }
+  ]
+}
+{% endschema %}

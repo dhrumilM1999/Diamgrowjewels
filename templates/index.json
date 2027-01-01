@@ -7,8 +7,10 @@
         "text": "Lab-grown diamonds and moissanite, set in gold, platinum or sterling silver. Made in India and delivered to your US door with duties paid.",
         "button": "Shop all jewelry",
         "link": "shopify://collections/all",
-        "button_2": "Design your own",
-        "link_2": "/pages/custom"
+        "button_2": "Design your own ring",
+        "link_2": "/pages/design-ring",
+        "live": true,
+        "builder_link": "/pages/design-ring"
       }
     },
     "shapes": {

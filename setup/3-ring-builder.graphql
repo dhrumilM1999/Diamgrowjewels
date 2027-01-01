@@ -1,0 +1,4 @@
+# Creates the page for the 3D ring builder. Run once.
+mutation DiamGrowRingBuilder {
+  pageCreate(page: { title: "Design your ring", handle: "design-ring", templateSuffix: "design-ring", isPublished: true }) { page { handle } userErrors { field message } }
+}

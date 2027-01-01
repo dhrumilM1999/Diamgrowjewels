@@ -11,6 +11,7 @@
   <details class="dg-menu">
     <summary aria-label="Menu"><span></span></summary>
     <nav aria-label="Mobile">
+      {%- if section.settings.cta != blank -%}<a class="dg-cta" href="{{ section.settings.cta_link | default: '/pages/design-ring' }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
       {%- for link in menu.links -%}
         <a href="{{ link.url }}">{{ link.title | escape }}</a>
         {%- for child in link.links -%}<a class="dg-child" href="{{ child.url }}">{{ child.title | escape }}</a>{%- endfor -%}
@@ -39,6 +40,7 @@
         <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
       {%- endif -%}
     {%- endfor -%}
+    {%- if section.settings.cta != blank -%}<a class="dg-cta" href="{{ section.settings.cta_link | default: '/pages/design-ring' }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
   </nav>
   <div class="dg-tools">
     <a class="dg-wide" href="{{ routes.search_url }}">Search</a>
@@ -57,6 +59,8 @@
   "enabled_on": { "groups": ["header"] },
   "settings": [
     { "type": "text", "id": "announcement", "label": "Announcement" },
+    { "type": "text", "id": "cta", "label": "Highlighted link text" },
+    { "type": "url", "id": "cta_link", "label": "Highlighted link" },
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "text", "id": "wordmark", "label": "Name when there is no logo" },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
