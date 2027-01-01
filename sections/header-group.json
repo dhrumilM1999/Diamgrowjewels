@@ -1,0 +1,17 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "dg-header",
+      "settings": {
+        "announcement": "Duties and insured US delivery included in every price",
+        "wordmark": "DiamGrow",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

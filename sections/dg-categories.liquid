@@ -1,0 +1,35 @@
+<div class="dg dg-cats">
+  {%- for block in section.blocks -%}
+    {%- assign col = block.settings.collection -%}
+    {%- assign file = 'dg-' | append: block.settings.placeholder | append: '.webp' -%}
+    <a href="{{ col.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+      {%- render 'dg-img', image: block.settings.image, fallback: file, alt: '', size: 1000, sizes: '(max-width: 749px) 50vw, 25vw' -%}
+      <h2>{{ block.settings.title | default: col.title | escape }}</h2>
+    </a>
+  {%- endfor -%}
+</div>
+{% schema %}
+{
+  "name": "DG categories",
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "placeholder", "label": "Placeholder", "default": "emerald",
+          "options": [
+            { "value": "emerald", "label": "Emerald ring" }, { "value": "round", "label": "Round ring" }, { "value": "band", "label": "Band" },
+            { "value": "tennis", "label": "Bracelet" }, { "value": "studs", "label": "Studs" }, { "value": "pear", "label": "Pendant" }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "DG categories" }]
+}
+{% endschema %}

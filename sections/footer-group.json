@@ -1,0 +1,18 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "dg-footer",
+      "settings": {
+        "heading": "New pieces, by email",
+        "menu": "main-menu",
+        "email": "",
+        "note": "All diamonds sold here are laboratory-grown."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

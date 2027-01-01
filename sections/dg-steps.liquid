@@ -1,0 +1,20 @@
+<div class="dg dg-band dg-steps">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <ol>
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>
+    {%- endfor -%}
+  </ol>
+</div>
+{% schema %}
+{
+  "name": "DG order steps",
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "From India to your door" }],
+  "blocks": [{ "type": "step", "name": "Step", "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ] }],
+  "max_blocks": 4,
+  "presets": [{ "name": "DG order steps" }]
+}
+{% endschema %}

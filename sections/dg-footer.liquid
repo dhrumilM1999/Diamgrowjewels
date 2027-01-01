@@ -1,0 +1,38 @@
+<footer class="dg dg-band dg-footer">
+  <div class="dg-news">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {%- form 'customer', id: 'DgNewsletter' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="DgEmail">Email address</label>
+      <div class="dg-field">
+        <input id="DgEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+        <button class="dg-btn" type="submit">Sign up</button>
+      </div>
+      {%- if form.posted_successfully? -%}<p role="status">Thanks, you are on the list.</p>{%- endif -%}
+      {%- if form.errors -%}<p role="alert">Please check the email address and try again.</p>{%- endif -%}
+    {%- endform -%}
+  </div>
+  <nav aria-label="Shop">
+    <h3>Shop</h3>
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+  </nav>
+  <nav aria-label="Help">
+    <h3>Help</h3>
+    {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>{%- endif -%}
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}
+  </nav>
+  <p class="dg-legal">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ section.settings.note | escape }}</p>
+</footer>
+{% schema %}
+{
+  "name": "DG footer",
+  "limit": 1,
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Newsletter heading" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "email", "label": "Support email" },
+    { "type": "textarea", "id": "note", "label": "Disclosure line" }
+  ]
+}
+{% endschema %}
