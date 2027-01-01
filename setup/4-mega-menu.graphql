@@ -1,0 +1,97 @@
+# Creates the large menu with columns. Run once. The header uses it as soon as it exists.
+mutation DiamGrowMegaMenu {
+  menuCreate(title: "Main shop menu", handle: "dg-main", items: [
+    { title: "Engagement rings", type: HTTP, url: "/collections/engagement-rings", items: [
+      { title: "Shop by shape", type: HTTP, url: "/collections/engagement-rings", items: [
+        { title: "Round", type: HTTP, url: "/collections/engagement-rings/round" },
+        { title: "Oval", type: HTTP, url: "/collections/engagement-rings/oval" },
+        { title: "Cushion", type: HTTP, url: "/collections/engagement-rings/cushion" },
+        { title: "Emerald", type: HTTP, url: "/collections/engagement-rings/emerald" },
+        { title: "Radiant", type: HTTP, url: "/collections/engagement-rings/radiant" },
+        { title: "Princess", type: HTTP, url: "/collections/engagement-rings/princess" },
+        { title: "Pear", type: HTTP, url: "/collections/engagement-rings/pear" },
+        { title: "Marquise", type: HTTP, url: "/collections/engagement-rings/marquise" }
+      ] },
+      { title: "Design by setting", type: HTTP, url: "/pages/design-ring", items: [
+        { title: "Solitaire", type: HTTP, url: "/pages/design-ring?setting=Four+prongs" },
+        { title: "Halo", type: HTTP, url: "/pages/design-ring?setting=Halo" },
+        { title: "Three stones", type: HTTP, url: "/pages/design-ring?setting=Three+stones" },
+        { title: "Bezel", type: HTTP, url: "/pages/design-ring?setting=Bezel" },
+        { title: "Stone-set band", type: HTTP, url: "/pages/design-ring?band=Stone-set" },
+        { title: "Twisted band", type: HTTP, url: "/pages/design-ring?band=Twisted" }
+      ] },
+      { title: "Shop by metal", type: HTTP, url: "/collections/engagement-rings", items: [
+        { title: "Gold", type: HTTP, url: "/collections/engagement-rings/gold" },
+        { title: "Platinum", type: HTTP, url: "/collections/engagement-rings/platinum" },
+        { title: "Sterling silver", type: HTTP, url: "/collections/engagement-rings/silver" }
+      ] },
+      { title: "Shop by stone", type: HTTP, url: "/collections/engagement-rings", items: [
+        { title: "Lab-grown diamond", type: HTTP, url: "/collections/engagement-rings/lab-grown" },
+        { title: "Moissanite", type: HTTP, url: "/collections/engagement-rings/moissanite" }
+      ] }
+    ] },
+    { title: "Wedding bands", type: HTTP, url: "/collections/wedding-bands" },
+    { title: "Lab diamonds", type: HTTP, url: "/collections/lab-grown-diamonds", items: [
+      { title: "Jewelry", type: HTTP, url: "/collections/lab-grown-diamonds", items: [
+        { title: "All lab diamond jewelry", type: HTTP, url: "/collections/lab-grown-diamonds" },
+        { title: "In gold", type: HTTP, url: "/collections/lab-grown-diamonds/gold" },
+        { title: "In platinum", type: HTTP, url: "/collections/lab-grown-diamonds/platinum" }
+      ] },
+      { title: "By shape", type: HTTP, url: "/collections/lab-grown-diamonds", items: [
+        { title: "Round", type: HTTP, url: "/collections/lab-grown-diamonds/round" },
+        { title: "Oval", type: HTTP, url: "/collections/lab-grown-diamonds/oval" },
+        { title: "Cushion", type: HTTP, url: "/collections/lab-grown-diamonds/cushion" },
+        { title: "Emerald", type: HTTP, url: "/collections/lab-grown-diamonds/emerald" },
+        { title: "Radiant", type: HTTP, url: "/collections/lab-grown-diamonds/radiant" },
+        { title: "Princess", type: HTTP, url: "/collections/lab-grown-diamonds/princess" },
+        { title: "Pear", type: HTTP, url: "/collections/lab-grown-diamonds/pear" },
+        { title: "Marquise", type: HTTP, url: "/collections/lab-grown-diamonds/marquise" }
+      ] }
+    ] },
+    { title: "Moissanite", type: HTTP, url: "/collections/moissanite", items: [
+      { title: "Jewelry", type: HTTP, url: "/collections/moissanite", items: [
+        { title: "All moissanite jewelry", type: HTTP, url: "/collections/moissanite" },
+        { title: "In sterling silver", type: HTTP, url: "/collections/moissanite/silver" },
+        { title: "In gold", type: HTTP, url: "/collections/moissanite/gold" }
+      ] },
+      { title: "By shape", type: HTTP, url: "/collections/moissanite", items: [
+        { title: "Round", type: HTTP, url: "/collections/moissanite/round" },
+        { title: "Oval", type: HTTP, url: "/collections/moissanite/oval" },
+        { title: "Cushion", type: HTTP, url: "/collections/moissanite/cushion" },
+        { title: "Emerald", type: HTTP, url: "/collections/moissanite/emerald" },
+        { title: "Radiant", type: HTTP, url: "/collections/moissanite/radiant" },
+        { title: "Princess", type: HTTP, url: "/collections/moissanite/princess" },
+        { title: "Pear", type: HTTP, url: "/collections/moissanite/pear" },
+        { title: "Marquise", type: HTTP, url: "/collections/moissanite/marquise" }
+      ] }
+    ] },
+    { title: "Jewelry", type: HTTP, url: "/collections/all", items: [
+      { title: "By type", type: HTTP, url: "/collections/all", items: [
+        { title: "Earrings", type: HTTP, url: "/collections/earrings" },
+        { title: "Necklaces", type: HTTP, url: "/collections/necklaces" },
+        { title: "Wedding bands", type: HTTP, url: "/collections/wedding-bands" },
+        { title: "All jewelry", type: HTTP, url: "/collections/all" }
+      ] },
+      { title: "By metal", type: HTTP, url: "/collections/all", items: [
+        { title: "Gold", type: HTTP, url: "/collections/gold" },
+        { title: "Platinum", type: HTTP, url: "/collections/platinum" },
+        { title: "Sterling silver", type: HTTP, url: "/collections/silver" }
+      ] }
+    ] },
+    { title: "Guides", type: HTTP, url: "/pages/stones", items: [
+      { title: "Learn", type: HTTP, url: "/pages/stones", items: [
+        { title: "Diamond or moissanite", type: HTTP, url: "/pages/stones" },
+        { title: "Metals", type: HTTP, url: "/pages/metals" },
+        { title: "Ring size", type: HTTP, url: "/pages/ring-size" },
+        { title: "Jewelry care", type: HTTP, url: "/pages/care" }
+      ] },
+      { title: "Help", type: HTTP, url: "/pages/faq", items: [
+        { title: "Custom orders", type: HTTP, url: "/pages/custom" },
+        { title: "Shipping and returns", type: HTTP, url: "/pages/shipping" },
+        { title: "Questions", type: HTTP, url: "/pages/faq" },
+        { title: "About us", type: HTTP, url: "/pages/about" },
+        { title: "Contact us", type: HTTP, url: "/pages/contact" }
+      ] }
+    ] }
+  ]) { menu { handle } userErrors { field message } }
+}

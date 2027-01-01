@@ -7,10 +7,64 @@
       "settings": {
         "announcement": "Duties and insured US delivery included in every price",
         "wordmark": "DiamGrow",
-        "menu": "dg-shop",
+        "menu": "dg-main",
         "cta": "Design your ring",
         "cta_link": "/pages/design-ring"
-      }
+      },
+      "blocks": {
+        "picture-1": {
+          "type": "picture",
+          "settings": {
+            "item": "Engagement rings",
+            "text": "Build it in 3D",
+            "link": "/pages/design-ring",
+            "placeholder": "feature-ring"
+          }
+        },
+        "picture-2": {
+          "type": "picture",
+          "settings": {
+            "item": "Lab diamonds",
+            "text": "Compare with moissanite",
+            "link": "/pages/stones",
+            "placeholder": "style-solitaire"
+          }
+        },
+        "picture-3": {
+          "type": "picture",
+          "settings": {
+            "item": "Moissanite",
+            "text": "Design one in silver",
+            "link": "/pages/design-ring?stone=Moissanite&metal=Sterling+silver&band=Twisted&shape=Marquise&setting=Six+prongs",
+            "placeholder": "feature-moissanite"
+          }
+        },
+        "picture-4": {
+          "type": "picture",
+          "settings": {
+            "item": "Jewelry",
+            "text": "Shop earrings",
+            "link": "shopify://collections/earrings",
+            "placeholder": "studs"
+          }
+        },
+        "picture-5": {
+          "type": "picture",
+          "settings": {
+            "item": "Guides",
+            "text": "Find your ring size",
+            "link": "/pages/ring-size",
+            "placeholder": "style-twist"
+          }
+        }
+      },
+      "block_order": [
+        "picture-1",
+        "picture-2",
+        "picture-3",
+        "picture-4",
+        "picture-5"
+      ]
     }
   },
   "order": [

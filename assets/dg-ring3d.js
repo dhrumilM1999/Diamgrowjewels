@@ -236,6 +236,10 @@
   const sizeToMm = (us) => 11.63 + 0.8128 * us;
 
   function build(o) {
+    if (o.loose) { // one stone, no ring
+      const g = gem(o.shape), none = join([]), half = (g.cut.mm * Math.cbrt(o.carat)) / 2;
+      return { band: none, metal: none, g, small: g, gems: new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, half]), melee: new Float32Array(0), inner: 9, wide: 2, center: [0, g.mesh.low * half * 0.25, 0], reach: half * (g.cut.ratio || 1) * 1.12 };
+    }
     const g = gem(o.shape), small = gem('Round'), half = (g.cut.mm * Math.cbrt(o.carat)) / 2, deep = -g.mesh.low * half;
     const inner = sizeToMm(o.size) / 2, pave = o.band === 'Stone-set', twist = o.band === 'Twisted', thick = pave ? 1.75 : 1.6, wide = pave ? 2.1 : 2.3;
     const metal = [], gems = [], melee = [], band = new Mesh();
@@ -302,12 +306,12 @@
   }
   // The room the ring sits in: soft lamps, dark cards between them, and the dark shape of whoever is looking.
   vec3 studio(vec3 d, float b) {
-    vec3 c = mix(vec3(.05, .042, .036), vec3(.5, .48, .46), smoothstep(-.9, 1., d.y));
-    c += vec3(1.7, 1.62, 1.52) * box(d, vec3(-.35, 1., .45), vec3(0, 0, 1), vec2(.75, .42), b);
-    c += vec3(1.5, 1.4, 1.25) * box(d, vec3(-1., .25, .35), vec3(0, 1, 0), vec2(.28, .95), b);
+    vec3 c = mix(vec3(.06, .066, .085), vec3(.56, .58, .62), smoothstep(-.9, 1., d.y));
+    c += vec3(1.72, 1.7, 1.68) * box(d, vec3(-.35, 1., .45), vec3(0, 0, 1), vec2(.75, .42), b);
+    c += vec3(1.45, 1.43, 1.4) * box(d, vec3(-1., .25, .35), vec3(0, 1, 0), vec2(.28, .95), b);
     c += vec3(1.05, 1.12, 1.25) * box(d, vec3(1., .3, .1), vec3(0, 1, 0), vec2(.2, 1.1), b);
     c += vec3(.9) * box(d, vec3(.5, .35, 1.), vec3(0, 1, 0), vec2(.16, .5), b);
-    c += vec3(.55, .5, .45) * box(d, vec3(.2, -.7, -.9), vec3(0, 1, 0), vec2(.9, .25), b);
+    c += vec3(.55, .58, .66) * box(d, vec3(.2, -.7, -.9), vec3(0, 1, 0), vec2(.9, .25), b);
     return c * (1. - .55 * smoothstep(.93, .985, d.z));
   }
   vec3 film(vec3 c) { c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); return pow(clamp(c, 0., 1.), vec3(1. / 2.2)); }
@@ -344,9 +348,9 @@
   uniform vec4 facet[64]; uniform int facets, bounces; uniform vec3 ior, tint; uniform float glint;
   float fres(float c, float k) { float r = (k - 1.) / (k + 1.); r *= r; return r + (1. - r) * pow(1. - c, 5.); }
   vec3 seen(vec3 d) { // what a ray finds after it leaves the stone
-    vec3 w = look * d, c = studio(w, .04); c = c * c * 1.25 + .03;
+    vec3 w = look * d, c = studio(w, .04); c = c * c * 1.3 + vec3(.05, .055, .07);
     for (int i = 0; i < 7; i++) { float a = float(i) * 2.4, h = .25 + .1 * float(i); vec3 l = vec3(cos(a) * sqrt(1. - h * h), h, sin(a) * sqrt(1. - h * h)); c += glint * smoothstep(.988, .996, dot(w, l)); }
-    return d.y < -.1 ? c * mix(vec3(.5), tint, .5) * .55 : c; // below the stone it meets metal
+    return d.y < -.1 ? c * mix(vec3(.86, .92, 1.), tint, .3) * .62 : c; // below the stone it meets metal
   }
   void main() {
     vec3 d = normalize(p - eye), N = n; float c = max(dot(-d, N), 0.), f = fres(c, ior.g);
@@ -463,7 +467,7 @@
       if (!w || !h) return; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), rot = new Float32Array([cy, sp * sy, -cp * sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
-      const f = 1 / Math.tan(rad(14)), fit = Math.min(1, w / h), dist = ((r.reach / Math.sin(rad(14))) * 1.06) / fit, near = dist - 30, far = dist + 30;
+      const f = 1 / Math.tan(rad(14)), fit = Math.min(1, w / h), dist = ((r.reach / Math.sin(rad(14))) * 1.06) / fit, near = Math.max(1, dist - 30), far = dist + 30;
       const z = this.zoom, center = [0, r.center[1] + this.focus * r.reach, 0], lens = [(f * z * h) / w, f * z, dist, 1];
       const shared = (p) => { gl.useProgram(p.p); gl.uniformMatrix3fv(p.u.rot, false, rot); gl.uniform3fv(p.u.center, center); gl.uniform4fv(p.u.lens, lens); gl.uniform2f(p.u.depth, (far + near) / (far - near), (2 * far * near) / (far - near)); gl.uniform3fv(p.u.tint, TINT[o.metal]); };
       shared(this.metal); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.words); gl.uniform1i(this.metal.u.words, 0);
@@ -474,11 +478,12 @@
       shared(this.gem); gl.uniform3fv(this.gem.u.ior, STONE[o.stone]); gl.uniform1f(this.gem.u.glint, 2.6);
       for (const q of this.gemParts) { gl.uniform4fv(this.gem.u.facet, q.g.F); gl.uniform1i(this.gem.u.facets, q.g.count); gl.uniform1i(this.gem.u.bounces, q.bounces); gl.bindVertexArray(q.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, q.n, q.count); }
       gl.bindVertexArray(null);
+      this.after?.(this);
     }
     picture() { // the canvas is see-through, so put the page's backdrop behind the ring
       this.paint();
-      const c = document.createElement('canvas'), x = c.getContext('2d'), w = (c.width = this.canvas.width), h = (c.height = this.canvas.height), g = x.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, Math.max(w, h) * 0.7);
-      g.addColorStop(0, '#6d5a4b'); g.addColorStop(0.48, '#4a3c31'); g.addColorStop(1, '#33281f'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.drawImage(this.canvas, 0, 0);
+      const c = document.createElement('canvas'), x = c.getContext('2d'), w = (c.width = this.canvas.width), h = (c.height = this.canvas.height), g = x.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, Math.max(w, h) * 0.7), root = getComputedStyle(document.documentElement);
+      g.addColorStop(0, '#fff'); g.addColorStop(1, root.getPropertyValue('--soft').trim() || '#dfe9f8'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.drawImage(this.canvas, 0, 0);
       return new Promise((ok) => c.toBlob(ok, 'image/png'));
     }
   }
@@ -488,16 +493,10 @@
   const KEYS = ['shape', 'stone', 'carat', 'metal', 'setting', 'band', 'size', 'words'];
   const START = { shape: 'Oval', stone: 'Lab-grown diamond', carat: 2, metal: '14K yellow gold', setting: 'Four prongs', band: 'Classic', size: 6, words: '' };
 
-  const icon = (name) => {
-    const P = outline(CUTS[name]), L = Math.max(...P.map((p) => Math.abs(p[1]))), k = 15 / L, line = (q) => P.map((p) => `${(20 + p[0] * k * q).toFixed(1)},${(20 - p[1] * k * q).toFixed(1)}`).join(' ');
-    return `<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="${line(1)}"/><polygon points="${line(0.55)}"/></svg>`;
-  };
-
   // Controls are ordinary form fields marked data-ring="shape" and so on, inside the nearest [data-ring-root].
   customElements.define('dg-ring3d', class extends HTMLElement {
     connectedCallback() {
       this.root = this.closest('[data-ring-root]'); this.canvas = this.querySelector('canvas');
-      this.root.querySelectorAll('[data-cut]').forEach((i) => { if (CUTS[i.dataset.cut]) i.innerHTML = icon(i.dataset.cut); });
       this.restore();
       this.onInput = (e) => { if (e.target.matches('[data-ring]')) this.update(e.target.dataset.ring); };
       this.onClick = (e) => this.click(e);
@@ -559,6 +558,23 @@
       }
     }
     tell(text) { const s = this.root.querySelector('[data-ring-say]'); if (s) { s.textContent = text; clearTimeout(this.quiet); this.quiet = setTimeout(() => { s.textContent = ''; }, 4000); } }
+  });
+  // Two views of the same stone, turned together. A slider decides how much of each is seen.
+  customElements.define('dg-versus', class extends HTMLElement {
+    connectedCallback() {
+      this.slider = this.querySelector('input'); this.move = () => this.style.setProperty('--cut', `${this.slider.value}%`);
+      this.slider.addEventListener('input', this.move); this.move();
+      this.near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { this.near.disconnect(); this.open(); } }, { rootMargin: '400px' }); this.near.observe(this);
+    }
+    disconnectedCallback() { this.near.disconnect(); this.slider.removeEventListener('input', this.move); this.views?.forEach((v) => v.stop()); this.views = null; }
+    open() {
+      const made = [];
+      try {
+        for (const [i, c] of [...this.querySelectorAll('canvas')].entries()) { const v = new RingView(c); made.push(v); v.pitch = 1.34; v.yaw = 0.14; v.set({ ...START, loose: true, shape: this.dataset.shape || 'Round', stone: i ? 'Moissanite' : 'Lab-grown diamond' }); }
+        const [a, b] = made; b.spin = false; a.after = () => { b.yaw = a.yaw; b.pitch = a.pitch; b.zoom = a.zoom; b.scale = a.scale; if (!b.lost) b.paint(); };
+        this.views = made; this.classList.add('is-live');
+      } catch (e) { console.warn('3D stones:', e.message); made.forEach((v) => v.stop()); this.classList.add('is-flat'); }
+    }
   });
   window.dgRing = { RingView, stoneSize };
 })();

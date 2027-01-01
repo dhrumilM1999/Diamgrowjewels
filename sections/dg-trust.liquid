@@ -1,0 +1,54 @@
+<ul class="dg dg-trust">
+  {%- for block in section.blocks -%}
+    <li {{ block.shopify_attributes }}>{%- render 'dg-icon', name: block.settings.icon -%}<span>{{ block.settings.text | escape }}</span></li>
+  {%- endfor -%}
+</ul>
+{% schema %}
+{
+  "name": "DG promises",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "insured",
+          "options": [
+            {
+              "value": "workshop",
+              "label": "Ring"
+            },
+            {
+              "value": "duties",
+              "label": "Receipt"
+            },
+            {
+              "value": "insured",
+              "label": "Shield"
+            },
+            {
+              "value": "returns",
+              "label": "Return arrow"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DG promises"
+    }
+  ]
+}
+{% endschema %}

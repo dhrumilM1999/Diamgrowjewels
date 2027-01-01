@@ -1,5 +1,6 @@
 <footer class="dg dg-band dg-footer">
   <div class="dg-news">
+    <div class="dg-logo">{%- render 'dg-logo', name: 'DiamGrow' -%}</div>
     <h2>{{ section.settings.heading | escape }}</h2>
     {%- form 'customer', id: 'DgNewsletter' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">

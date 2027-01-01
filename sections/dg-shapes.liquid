@@ -2,10 +2,10 @@
   <h2>{{ section.settings.heading | escape }}</h2>
   <ul>
     {%- for block in section.blocks -%}
-      {%- assign file = 'dg-cut' | append: block.settings.cut | append: '.webp' -%}
+      {%- assign file = 'dg-cut-' | append: block.settings.cut | append: '.webp' -%}
       <li {{ block.shopify_attributes }}>
         <a href="{{ block.settings.link | default: routes.all_products_collection_url }}">
-          {%- render 'dg-img', image: block.settings.image, fallback: file, alt: '', size: 480, sizes: '(max-width: 749px) 33vw, 16vw' -%}
+          {%- render 'dg-img', image: block.settings.image, fallback: file, alt: '', size: 480, sizes: '(max-width: 749px) 25vw, 12vw' -%}
           <span>{{ block.settings.title | escape }}</span>
         </a>
       </li>
@@ -15,26 +15,83 @@
 {% schema %}
 {
   "name": "DG shapes",
-  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Start with the shape" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start with the shape"
+    }
+  ],
   "blocks": [
     {
       "type": "shape",
       "name": "Shape",
       "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Round" },
         {
-          "type": "select", "id": "cut", "label": "Placeholder", "default": "0",
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Round"
+        },
+        {
+          "type": "select",
+          "id": "cut",
+          "label": "Placeholder",
+          "default": "round",
           "options": [
-            { "value": "0", "label": "Round" }, { "value": "1", "label": "Oval" }, { "value": "2", "label": "Cushion" },
-            { "value": "3", "label": "Pear" }, { "value": "4", "label": "Marquise" }, { "value": "5", "label": "Emerald" }
+            {
+              "value": "round",
+              "label": "Round"
+            },
+            {
+              "value": "oval",
+              "label": "Oval"
+            },
+            {
+              "value": "cushion",
+              "label": "Cushion"
+            },
+            {
+              "value": "emerald",
+              "label": "Emerald"
+            },
+            {
+              "value": "radiant",
+              "label": "Radiant"
+            },
+            {
+              "value": "princess",
+              "label": "Princess"
+            },
+            {
+              "value": "pear",
+              "label": "Pear"
+            },
+            {
+              "value": "marquise",
+              "label": "Marquise"
+            }
           ]
         },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
       ]
     }
   ],
   "max_blocks": 6,
-  "presets": [{ "name": "DG shapes" }]
+  "presets": [
+    {
+      "name": "DG shapes"
+    }
+  ]
 }
 {% endschema %}

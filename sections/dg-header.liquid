@@ -1,8 +1,12 @@
 {%- liquid
   assign menu = section.settings.menu
   if menu == blank or menu.links.size == 0
+    assign menu = linklists['dg-shop']
+  endif
+  if menu.links.size == 0
     assign menu = linklists['main-menu']
   endif
+  assign cta_link = section.settings.cta_link | default: '/pages/design-ring'
 -%}
 {%- if section.settings.announcement != blank -%}
   <p class="dg dg-announce">{{ section.settings.announcement | escape }}</p>
@@ -11,10 +15,23 @@
   <details class="dg-menu">
     <summary aria-label="Menu"><span></span></summary>
     <nav aria-label="Mobile">
-      {%- if section.settings.cta != blank -%}<a class="dg-cta" href="{{ section.settings.cta_link | default: '/pages/design-ring' }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
+      {%- if section.settings.cta != blank -%}<a class="dg-btn dg-btn-dark" href="{{ cta_link }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
       {%- for link in menu.links -%}
-        <a href="{{ link.url }}">{{ link.title | escape }}</a>
-        {%- for child in link.links -%}<a class="dg-child" href="{{ child.url }}">{{ child.title | escape }}</a>{%- endfor -%}
+        {%- if link.links.size > 0 -%}
+          <details class="dg-sub" name="dg-sub">
+            <summary>{{ link.title | escape }}</summary>
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                <h3>{{ child.title | escape }}</h3>
+                <ul>{%- for item in child.links -%}{%- assign icon = item.title | downcase -%}<li><a href="{{ item.url }}">{%- render 'dg-icon', name: icon -%}{{ item.title | escape }}</a></li>{%- endfor -%}</ul>
+              {%- else -%}
+                <a href="{{ child.url }}">{{ child.title | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </details>
+        {%- else -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endif -%}
       {%- endfor -%}
       <a href="{{ routes.search_url }}">Search</a>
       {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Account</a>{%- endif -%}
@@ -24,7 +41,8 @@
     {%- if section.settings.logo != blank -%}
       {{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'eager', alt: shop.name }}
     {%- else -%}
-      {{ section.settings.wordmark | default: shop.name | escape }}
+      {%- assign wordmark = section.settings.wordmark | default: shop.name -%}
+      {%- render 'dg-logo', name: wordmark -%}
     {%- endif -%}
   </a>
   <nav class="dg-nav" aria-label="Main">
@@ -32,20 +50,43 @@
       {%- if link.links.size > 0 -%}
         <details class="dg-drop">
           <summary>{{ link.title | escape }}</summary>
-          <div>
-            {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title | escape }}</a>{%- endfor -%}
+          <div class="dg-mega">
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                <div class="dg-col{% if child.links.size > 6 %} dg-col-wide{% endif %}">
+                  <h3>{{ child.title | escape }}</h3>
+                  <ul>
+                    {%- for item in child.links -%}
+                      {%- assign icon = item.title | downcase -%}
+                      <li><a href="{{ item.url }}">{%- render 'dg-icon', name: icon -%}{{ item.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- else -%}
+                <a href="{{ child.url }}">{{ child.title | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.item == link.title -%}
+                {%- assign file = 'dg-' | append: block.settings.placeholder | append: '.webp' -%}
+                <a class="dg-promo" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+                  {%- render 'dg-img', image: block.settings.image, fallback: file, alt: '', size: 900, sizes: '300px' -%}
+                  <span>{{ block.settings.text | escape }}</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
           </div>
         </details>
       {%- else -%}
         <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
       {%- endif -%}
     {%- endfor -%}
-    {%- if section.settings.cta != blank -%}<a class="dg-cta" href="{{ section.settings.cta_link | default: '/pages/design-ring' }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
   </nav>
   <div class="dg-tools">
-    <a class="dg-wide" href="{{ routes.search_url }}">Search</a>
-    {%- if shop.customer_accounts_enabled -%}<a class="dg-wide" href="{{ routes.account_url }}">Account</a>{%- endif -%}
-    <a href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a>
+    {%- if section.settings.cta != blank -%}<a class="dg-wide dg-cta" href="{{ cta_link }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
+    <a class="dg-wide dg-tool" href="{{ routes.search_url }}" aria-label="Search">{%- render 'dg-icon', name: 'search' -%}</a>
+    {%- if shop.customer_accounts_enabled -%}<a class="dg-wide dg-tool" href="{{ routes.account_url }}" aria-label="Account">{%- render 'dg-icon', name: 'account' -%}</a>{%- endif -%}
+    <a class="dg-tool" href="{{ routes.cart_url }}" aria-label="Bag, {{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }}">{%- render 'dg-icon', name: 'bag' -%}{%- if cart.item_count > 0 -%}<b>{{ cart.item_count }}</b>{%- endif -%}</a>
   </div>
 </header>
 <script src="{{ 'dg-menu.js' | asset_url }}" defer></script>
@@ -56,14 +97,129 @@
 {
   "name": "DG header",
   "limit": 1,
-  "enabled_on": { "groups": ["header"] },
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
   "settings": [
-    { "type": "text", "id": "announcement", "label": "Announcement" },
-    { "type": "text", "id": "cta", "label": "Highlighted link text" },
-    { "type": "url", "id": "cta_link", "label": "Highlighted link" },
-    { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "text", "id": "wordmark", "label": "Name when there is no logo" },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Highlighted link text"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Highlighted link"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Name when there is no logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Two levels of sub-items make a large menu with columns"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "picture",
+      "name": "Menu picture",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item",
+          "label": "Menu item",
+          "info": "Exactly as it is written in the menu"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "placeholder",
+          "label": "Placeholder",
+          "default": "feature-ring",
+          "options": [
+            {
+              "value": "feature-ring",
+              "label": "Gold halo ring"
+            },
+            {
+              "value": "feature-moissanite",
+              "label": "Silver twisted ring"
+            },
+            {
+              "value": "style-solitaire",
+              "label": "Solitaire"
+            },
+            {
+              "value": "style-halo",
+              "label": "Halo"
+            },
+            {
+              "value": "style-three",
+              "label": "Three stones"
+            },
+            {
+              "value": "style-bezel",
+              "label": "Bezel"
+            },
+            {
+              "value": "style-pave",
+              "label": "Stone-set band"
+            },
+            {
+              "value": "style-twist",
+              "label": "Twisted band"
+            },
+            {
+              "value": "studs",
+              "label": "Stud earrings"
+            },
+            {
+              "value": "tennis",
+              "label": "Bracelet"
+            },
+            {
+              "value": "pear",
+              "label": "Pendant"
+            },
+            {
+              "value": "band",
+              "label": "Diamond band"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

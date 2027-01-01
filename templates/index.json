@@ -23,48 +23,64 @@
           "type": "shape",
           "settings": {
             "title": "Round",
-            "cut": "0",
-            "link": "/search?type=product&q=round"
+            "cut": "round",
+            "link": "/collections/all/round"
           }
         },
         "shape-2": {
           "type": "shape",
           "settings": {
             "title": "Oval",
-            "cut": "1",
-            "link": "/search?type=product&q=oval"
+            "cut": "oval",
+            "link": "/collections/all/oval"
           }
         },
         "shape-3": {
           "type": "shape",
           "settings": {
-            "title": "Emerald",
-            "cut": "5",
-            "link": "/search?type=product&q=emerald"
+            "title": "Cushion",
+            "cut": "cushion",
+            "link": "/collections/all/cushion"
           }
         },
         "shape-4": {
           "type": "shape",
           "settings": {
-            "title": "Pear",
-            "cut": "3",
-            "link": "/search?type=product&q=pear"
+            "title": "Emerald",
+            "cut": "emerald",
+            "link": "/collections/all/emerald"
           }
         },
         "shape-5": {
           "type": "shape",
           "settings": {
-            "title": "Cushion",
-            "cut": "2",
-            "link": "/search?type=product&q=cushion"
+            "title": "Radiant",
+            "cut": "radiant",
+            "link": "/collections/all/radiant"
           }
         },
         "shape-6": {
           "type": "shape",
           "settings": {
+            "title": "Princess",
+            "cut": "princess",
+            "link": "/collections/all/princess"
+          }
+        },
+        "shape-7": {
+          "type": "shape",
+          "settings": {
+            "title": "Pear",
+            "cut": "pear",
+            "link": "/collections/all/pear"
+          }
+        },
+        "shape-8": {
+          "type": "shape",
+          "settings": {
             "title": "Marquise",
-            "cut": "4",
-            "link": "/search?type=product&q=marquise"
+            "cut": "marquise",
+            "link": "/collections/all/marquise"
           }
         }
       },
@@ -74,7 +90,9 @@
         "shape-3",
         "shape-4",
         "shape-5",
-        "shape-6"
+        "shape-6",
+        "shape-7",
+        "shape-8"
       ]
     },
     "products": {
@@ -221,117 +239,152 @@
         "question-4"
       ]
     },
-    "stones": {
-      "type": "dg-cards",
-      "settings": {
-        "heading": "Choose your stone",
-        "tone": "sand"
-      },
-      "blocks": {
-        "card-1": {
-          "type": "card",
-          "settings": {
-            "title": "Lab-grown diamond",
-            "text": "A real diamond, grown by CVD and not mined. White sparkle and the hardest wear.",
-            "placeholder": "diamond",
-            "button": "Shop lab diamonds",
-            "link": "/collections/lab-grown-diamonds"
-          }
-        },
-        "card-2": {
-          "type": "card",
-          "settings": {
-            "title": "Moissanite",
-            "text": "A different gemstone with more rainbow color and a much lower price.",
-            "placeholder": "moissanite",
-            "button": "Shop moissanite",
-            "link": "/collections/moissanite"
-          }
-        }
-      },
-      "block_order": [
-        "card-1",
-        "card-2"
-      ]
-    },
-    "metals": {
-      "type": "dg-cards",
-      "settings": {
-        "heading": "Then choose your metal",
-        "tone": "white"
-      },
-      "blocks": {
-        "card-1": {
-          "type": "card",
-          "settings": {
-            "title": "Sterling silver",
-            "text": "Bright, and easy on the budget.",
-            "placeholder": "metal-s",
-            "button": "Shop silver",
-            "link": "/collections/silver"
-          }
-        },
-        "card-2": {
-          "type": "card",
-          "settings": {
-            "title": "Yellow gold",
-            "text": "Warm and classic.",
-            "placeholder": "metal-y",
-            "button": "Shop gold",
-            "link": "/collections/gold"
-          }
-        },
-        "card-3": {
-          "type": "card",
-          "settings": {
-            "title": "White gold",
-            "text": "Clean and bright.",
-            "placeholder": "metal-w",
-            "button": "Shop gold",
-            "link": "/collections/gold"
-          }
-        },
-        "card-4": {
-          "type": "card",
-          "settings": {
-            "title": "Rose gold",
-            "text": "Soft pink.",
-            "placeholder": "metal-r",
-            "button": "Shop gold",
-            "link": "/collections/gold"
-          }
-        }
-      },
-      "block_order": [
-        "card-1",
-        "card-2",
-        "card-3",
-        "card-4"
-      ]
-    },
     "custom": {
       "type": "dg-split",
       "settings": {
         "main": false,
         "heading": "Want it made your way?",
         "text": "Choose the stone, the metal and the size. We send a drawing and a price before any work begins.",
-        "placeholder": "sketch",
-        "tone": "dark",
+        "placeholder": "feature-ring",
+        "tone": "sand",
         "button": "Start a custom order",
         "link": "/pages/custom"
       }
+    },
+    "trust": {
+      "type": "dg-trust",
+      "settings": {},
+      "blocks": {
+        "promise-1": {
+          "type": "promise",
+          "settings": {
+            "text": "Made in our own workshop",
+            "icon": "workshop"
+          }
+        },
+        "promise-2": {
+          "type": "promise",
+          "settings": {
+            "text": "US duties included",
+            "icon": "duties"
+          }
+        },
+        "promise-3": {
+          "type": "promise",
+          "settings": {
+            "text": "Insured, tracked delivery",
+            "icon": "insured"
+          }
+        },
+        "promise-4": {
+          "type": "promise",
+          "settings": {
+            "text": "30-day returns",
+            "icon": "returns"
+          }
+        }
+      },
+      "block_order": [
+        "promise-1",
+        "promise-2",
+        "promise-3",
+        "promise-4"
+      ]
+    },
+    "versus": {
+      "type": "dg-versus",
+      "settings": {
+        "heading": "Diamond or moissanite? Look closely",
+        "text": "The same cut in both stones. Drag the line across and watch how each one throws light.",
+        "diamond": "A real diamond, grown by CVD and not mined. White sparkle and the hardest wear.",
+        "moissanite": "A different gemstone with more rainbow color and a much lower price.",
+        "shape": "Round"
+      }
+    },
+    "styles": {
+      "type": "dg-styles",
+      "settings": {
+        "heading": "Start from a setting",
+        "button": "Design from scratch",
+        "link": "/pages/design-ring"
+      },
+      "blocks": {
+        "style-1": {
+          "type": "style",
+          "settings": {
+            "title": "Solitaire",
+            "text": "One stone, nothing else",
+            "link": "/pages/design-ring?shape=Oval&setting=Four+prongs&metal=14K+yellow+gold",
+            "placeholder": "style-solitaire"
+          }
+        },
+        "style-2": {
+          "type": "style",
+          "settings": {
+            "title": "Halo",
+            "text": "A ring of small stones around the center",
+            "link": "/pages/design-ring?shape=Cushion&setting=Halo&metal=14K+white+gold&carat=1.5",
+            "placeholder": "style-halo"
+          }
+        },
+        "style-3": {
+          "type": "style",
+          "settings": {
+            "title": "Three stones",
+            "text": "A smaller round stone on each side",
+            "link": "/pages/design-ring?shape=Emerald&setting=Three+stones&metal=14K+yellow+gold",
+            "placeholder": "style-three"
+          }
+        },
+        "style-4": {
+          "type": "style",
+          "settings": {
+            "title": "Bezel",
+            "text": "A smooth metal rim, good for busy hands",
+            "link": "/pages/design-ring?shape=Oval&setting=Bezel&metal=14K+rose+gold",
+            "placeholder": "style-bezel"
+          }
+        },
+        "style-5": {
+          "type": "style",
+          "settings": {
+            "title": "Stone-set band",
+            "text": "Small stones along the band",
+            "link": "/pages/design-ring?shape=Round&band=Stone-set&metal=Platinum&carat=1.5",
+            "placeholder": "style-pave"
+          }
+        },
+        "style-6": {
+          "type": "style",
+          "settings": {
+            "title": "Twisted band",
+            "text": "Two strands wound like rope",
+            "link": "/pages/design-ring?shape=Pear&band=Twisted&metal=14K+yellow+gold&carat=1.5",
+            "placeholder": "style-twist"
+          }
+        }
+      },
+      "block_order": [
+        "style-1",
+        "style-2",
+        "style-3",
+        "style-4",
+        "style-5",
+        "style-6"
+      ]
     }
   },
   "order": [
     "hero",
-    "stones",
-    "products",
-    "metals",
-    "categories",
+    "trust",
     "shapes",
+    "versus",
+    "categories",
+    "styles",
+    "products",
     "carat",
-    "steps",
     "custom",
+    "steps",
     "faq"
   ]
 }
