@@ -1,0 +1,47 @@
+<div class="dg dg-band dg-cart">
+  <h1>Your bag</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="dg-empty">Your bag is empty.</p>
+    <a class="dg-btn dg-btn-green" href="{{ routes.all_products_collection_url }}">Shop all jewelry</a>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <ul>
+        {%- for item in cart.items -%}
+          <li>
+            <a class="dg-tile" href="{{ item.url }}">
+              {%- if item.image != blank -%}{{ item.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: item.product.title }}{%- endif -%}
+            </a>
+            <div>
+              <h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>
+              {%- unless item.product.has_only_default_variant -%}<p>{{ item.variant.title | escape }}</p>{%- endunless -%}
+              {%- for property in item.properties -%}
+                {%- assign first = property.first | slice: 0 -%}
+                {%- if property.last != blank and first != '_' -%}<p>{{ property.first | escape }}: {{ property.last | escape }}</p>{%- endif -%}
+              {%- endfor -%}
+              <a class="dg-link" href="{{ item.url_to_remove }}">Remove</a>
+            </div>
+            <div class="dg-qty">
+              <label for="Qty-{{ item.index }}">Quantity</label>
+              <input id="Qty-{{ item.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+            </div>
+            <strong>{{ item.final_line_price | money }}</strong>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="dg-total">
+        <p><span>Total</span> <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+        <p>{{ section.settings.note | escape }}</p>
+        <button class="dg-btn dg-btn-green" type="submit" name="checkout">Check out</button>
+        <button class="dg-btn dg-btn-line" type="submit" name="update">Update bag</button>
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "DG bag",
+  "limit": 1,
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [{ "type": "textarea", "id": "note", "label": "Note under the total" }]
+}
+{% endschema %}

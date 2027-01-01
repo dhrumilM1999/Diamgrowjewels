@@ -1,0 +1,60 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="dg dg-band dg-products dg-listing">
+  <h1>{{ collection.title | escape }}</h1>
+  {%- if collection.description != blank -%}<div class="dg-rte">{{ collection.description }}</div>{%- endif -%}
+  <dg-filters>
+    <form action="{{ collection.url }}" method="get">
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == 'list' -%}
+          <details class="dg-filter">
+            <summary>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</summary>
+            <div>
+              {%- for value in filter.values -%}
+                {%- assign input_id = 'Filter-' | append: filter.param_name | append: '-' | append: forloop.index | replace: '.', '-' -%}
+                <label for="{{ input_id }}">
+                  <input id="{{ input_id }}" type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                  {{ value.label | escape }} ({{ value.count }})
+                </label>
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="dg-sort">
+        <label for="SortBy">Sort by</label>
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        <select id="SortBy" name="sort_by">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+      <noscript><button class="dg-btn dg-btn-green" type="submit">Apply</button></noscript>
+    </form>
+  </dg-filters>
+  <p class="dg-count" role="status">
+    {{ collection.products_count }} {{ collection.products_count | pluralize: 'piece', 'pieces' }}
+    {%- assign filtered = false -%}
+    {%- for filter in collection.filters -%}{%- if filter.active_values.size > 0 -%}{%- assign filtered = true -%}{%- endif -%}{%- endfor -%}
+    {%- if filtered -%}<a class="dg-link" href="{{ collection.url }}">Clear filters</a>{%- endif -%}
+  </p>
+  {%- if collection.products.size > 0 -%}
+    <ul>
+      {%- for product in collection.products -%}<li>{%- render 'dg-card', product: product -%}</li>{%- endfor -%}
+    </ul>
+  {%- else -%}
+    <p class="dg-empty">Nothing matches yet. Clear the filters, or look at all our jewelry.</p>
+    <a class="dg-btn dg-btn-green" href="{{ routes.all_products_collection_url }}">Shop all jewelry</a>
+  {%- endif -%}
+  {%- render 'dg-pages', paginate: paginate -%}
+</div>
+{%- endpaginate -%}
+<script src="{{ 'dg-shop.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "DG collection",
+  "limit": 1,
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [{ "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }]
+}
+{% endschema %}

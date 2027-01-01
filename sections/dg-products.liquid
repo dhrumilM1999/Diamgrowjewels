@@ -14,21 +14,7 @@
     {%- if col.products_count > 0 -%}
       {%- for product in col.products limit: section.settings.limit -%}
         <li>
-          <a href="{{ product.url }}">
-            <div class="dg-tile">
-              {%- if product.featured_image != blank -%}
-                {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(max-width: 749px) 50vw, 25vw', widths: '250, 360, 540, 750, 1000' }}
-              {%- endif -%}
-            </div>
-            <h3>{{ product.title | escape }}</h3>
-            <p>
-              {%- if product.available == false -%}
-                Sold out
-              {%- else -%}
-                {% if product.price_varies %}From {% endif %}{{ product.price_min | money }}
-              {%- endif -%}
-            </p>
-          </a>
+          {%- render 'dg-card', product: product -%}
         </li>
       {%- endfor -%}
     {%- else -%}

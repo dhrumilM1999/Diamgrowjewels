@@ -1,0 +1,105 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign image = current.featured_image | default: product.featured_image
+  assign sizes = section.settings.ring_sizes | split: ','
+  assign specs = product.metafields.diamond
+  assign is_ring = false
+  if product.type == section.settings.ring_type
+    assign is_ring = true
+  endif
+-%}
+<dg-product class="dg dg-band dg-product">
+  <div class="dg-gallery">
+    <div class="dg-tile" data-main>
+      {%- if image != blank -%}
+        {{ image | image_url: width: 1500 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 989px) 100vw, 55vw', widths: '400, 600, 800, 1000, 1500' }}
+      {%- endif -%}
+    </div>
+    {%- if product.images.size > 1 -%}
+      <ul aria-label="Product pictures">
+        {%- for img in product.images -%}
+          <li>
+            <button type="button" data-full="{{ img | image_url: width: 1500 }}" data-alt="{{ img.alt | escape }}" aria-label="Show picture {{ forloop.index }}"{% if img.id == image.id %} aria-current="true"{% endif %}>
+              {{ img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+  <div class="dg-buy">
+    <h1>{{ product.title | escape }}</h1>
+    <p class="dg-price" data-price aria-live="polite">{{ current.price | money }}</p>
+    <p>{{ section.settings.price_note | escape }}</p>
+    {%- form 'product', product, id: 'DgProductForm' -%}
+      <input type="hidden" name="id" value="{{ current.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign option_index = forloop.index -%}
+          <fieldset class="dg-options">
+            <legend>{{ option.name | escape }}</legend>
+            {%- for value in option.values -%}
+              <input id="Opt-{{ option_index }}-{{ forloop.index }}" type="radio" name="option-{{ option_index }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option>
+              <label for="Opt-{{ option_index }}-{{ forloop.index }}">{{ value | escape }}</label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      {%- if is_ring -%}
+        <div class="dg-size">
+          <label for="RingSize">Ring size (US)</label>
+          <select id="RingSize" name="properties[Ring size]" required>
+            <option value="">Choose a size</option>
+            {%- for size in sizes -%}<option value="{{ size | strip | escape }}">{{ size | strip | escape }}</option>{%- endfor -%}
+            <option value="Not sure, please help">I am not sure</option>
+          </select>
+        </div>
+      {%- endif -%}
+      <button class="dg-btn dg-btn-green dg-add" type="submit" name="add"{% unless current.available %} disabled{% endunless %}>
+        {%- if current.available -%}Add to bag{%- else -%}Sold out{%- endif -%}
+      </button>
+      {%- if form.errors -%}<p role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    {%- endform -%}
+    {%- if product.description != blank -%}<div class="dg-rte">{{ product.description }}</div>{%- endif -%}
+    <table class="dg-specs">
+      <tbody>
+        <tr><th scope="row">Diamond origin</th><td>Laboratory-grown</td></tr>
+        {%- if specs.color != blank -%}<tr><th scope="row">Color</th><td>{{ specs.color | escape }}</td></tr>{%- endif -%}
+        {%- if specs.clarity != blank -%}<tr><th scope="row">Clarity</th><td>{{ specs.clarity | escape }}</td></tr>{%- endif -%}
+        {%- if specs.report != blank -%}<tr><th scope="row">Grading report</th><td>{{ specs.report | escape }}</td></tr>{%- endif -%}
+      </tbody>
+    </table>
+    {%- for block in section.blocks -%}
+      <details class="dg-more" {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.title | escape }}</summary>
+        <p>{{ block.settings.text | escape }}</p>
+      </details>
+    {%- endfor -%}
+  </div>
+  <script type="application/json" data-variants>
+    [
+      {%- for v in product.variants -%}
+        {%- assign v_image = v.featured_image | default: product.featured_image -%}
+        {"id":{{ v.id }},"options":{{ v.options | json }},"price":{{ v.price | money | strip_html | json }},"available":{{ v.available }},"image":{% if v_image != blank %}{{ v_image | image_url: width: 1500 | json }}{% else %}null{% endif %},"alt":{{ v_image.alt | json }}}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+</dg-product>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script src="{{ 'dg-shop.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "DG product",
+  "limit": 1,
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "price_note", "label": "Line under the price" },
+    { "type": "text", "id": "ring_type", "label": "Product type that needs a ring size", "default": "Ring" },
+    { "type": "text", "id": "ring_sizes", "label": "Ring sizes", "default": "4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9" }
+  ],
+  "blocks": [{ "type": "info", "name": "Information", "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Shipping" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ] }]
+}
+{% endschema %}
