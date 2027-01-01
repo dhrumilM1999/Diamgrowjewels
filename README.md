@@ -4,19 +4,15 @@ Shopify theme for DiamGrow Jewels, based on Shopify's Dawn theme. Homepage secti
 
 The jewelry pictures in `assets/dg-*.webp` are 3D placeholder renders. Replace them with real photos before publishing.
 
-## Run a local test store
+## Run it locally against a Shopify store
 
-Needs Node.js 20.11 or newer. No Shopify account is needed.
+Needs Node.js 22.12 or newer and Shopify CLI.
 
 ```bash
-cd preview-tool && npm ci && npm run dev
+shopify theme dev --store YOUR-STORE.myshopify.com
 ```
 
-Open http://localhost:9292. Edit a theme file, save, and refresh the page.
-
-`npm run demo` writes `store-demo.html`, the same store in a single file.
-
-The local store renders the theme's own Liquid files, but Shopify itself is imitated: products come from `preview-tool/store-data.mjs`, and checkout, accounts and policies are stand-ins. Always check a change in a real Shopify theme preview before publishing.
+Open http://127.0.0.1:9292. This uses a temporary development theme, so the live theme does not change.
 
 ## Product setup in Shopify
 

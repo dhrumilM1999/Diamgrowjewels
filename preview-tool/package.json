@@ -1,1 +1,0 @@
-{"name":"diamgrow-preview","private":true,"type":"module","scripts":{"dev":"node serve.mjs","demo":"node build-demo.mjs"},"dependencies":{"liquidjs":"10.31.2"},"devDependencies":{"esbuild":"0.25.12"}}

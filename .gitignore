@@ -10,6 +10,3 @@ Thumbs.db
 .shopify
 node_modules
 *.zip
-node_modules/
-homepage-preview.html
-store-demo.html
