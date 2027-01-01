@@ -32,3 +32,6 @@ To add a choice, add the radio button in `dg-builder.liquid` and handle its valu
 - The header uses the menu `dg-main` (run `setup/4-mega-menu.graphql` once). Until it exists, the header falls back to `dg-shop`. Three menu levels make columns. An item named after a stone shape gets that shape's icon.
 - `sections/dg-versus.liquid` shows one stone as diamond and as moissanite. Both are live `RingView`s with `loose: true`.
 - `assets/dg-cut-*`, `dg-style-*` and `dg-feature-*` are pictures taken from our own 3D ring code, not photos of products.
+
+## Finish the store
+`node setup/finish-store.mjs` creates the ring page and the large menu if they are missing, shows every collection in the online store, and archives Shopify's sample products. It lists the changes and asks first. Products with the vendor `DiamGrow` are never changed.
