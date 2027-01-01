@@ -1,0 +1,173 @@
+{
+  "sections": {
+    "top": {
+      "type": "dg-split",
+      "settings": {
+        "main": true,
+        "heading": "Lab-grown diamond or moissanite?",
+        "text": "Both are made in a laboratory and both suit daily wear. They are two different stones, with different sparkle and very different prices. We sell both, so we have no reason to push one.",
+        "placeholder": "diamond",
+        "tone": "green"
+      }
+    },
+    "pair": {
+      "type": "dg-cards",
+      "settings": {
+        "heading": "The same cut in each stone",
+        "tone": "blush"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Lab-grown diamond",
+            "text": "Mostly white light, with small flashes of color. CVD is the name of the growing method, not a different stone.",
+            "placeholder": "diamond",
+            "button": "Shop lab diamonds",
+            "link": "/collections/lab-grown-diamonds"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Moissanite",
+            "text": "More rainbow color, easiest to see in sunlight and in larger stones. It is not a diamond.",
+            "placeholder": "moissanite",
+            "button": "Shop moissanite",
+            "link": "/collections/moissanite"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2"
+      ]
+    },
+    "table": {
+      "type": "dg-compare",
+      "settings": {
+        "heading": "Side by side",
+        "a": "Lab-grown diamond",
+        "b": "Moissanite",
+        "c": "",
+        "note": "The pictures above are computer renders made with the optical values in this table.",
+        "tone": "white"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "What it is",
+            "a": "Carbon crystal, the same as mined diamond",
+            "b": "Silicon carbide, a separate gemstone"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Hardness (Mohs)",
+            "a": "10",
+            "b": "About 9.25"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Refractive index",
+            "a": "2.42",
+            "b": "About 2.65 to 2.69"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Fire (dispersion)",
+            "a": "0.044",
+            "b": "0.104"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Weight at the same size",
+            "a": "Heavier",
+            "b": "About 8 to 10% lighter, so compare millimeters, not carats"
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "a": "Higher",
+            "b": "Much lower for the same size"
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "label": "Diamond tester",
+            "a": "Reads as diamond",
+            "b": "Some basic testers also read it as diamond"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6",
+        "row-7"
+      ]
+    },
+    "faq": {
+      "type": "dg-faq",
+      "settings": {
+        "heading": "Common questions"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Which should I choose?",
+            "answer": "Choose a lab-grown diamond if being a diamond matters to you. Choose moissanite if you want a larger stone for the money and enjoy colorful sparkle."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Does moissanite turn cloudy?",
+            "answer": "The stone itself does not. Soap, lotion and oil can leave a film on any stone, and a gentle wash removes it."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Will either hold its resale value?",
+            "answer": "Plan on little resale value for both. Buy the piece to wear it."
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "How will I know which stone a product has?",
+            "answer": "The stone is named on every product page. If a piece comes with a grading report, the page names the laboratory."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4"
+      ]
+    }
+  },
+  "order": [
+    "top",
+    "pair",
+    "table",
+    "faq"
+  ]
+}

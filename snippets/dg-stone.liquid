@@ -1,0 +1,23 @@
+{%- doc -%}
+  Names the stone from product tags: "Lab-grown" or "Moissanite". Prints nothing when neither tag is set.
+  @param {product} product - product to describe
+{%- enddoc -%}
+{%- liquid
+  assign lab = false
+  assign moissanite = false
+  for tag in product.tags
+    assign t = tag | downcase
+    if t == 'lab-grown'
+      assign lab = true
+    elsif t == 'moissanite'
+      assign moissanite = true
+    endif
+  endfor
+  if lab and moissanite
+    echo 'Lab-grown diamond and moissanite'
+  elsif lab
+    echo 'Lab-grown diamond'
+  elsif moissanite
+    echo 'Moissanite'
+  endif
+-%}

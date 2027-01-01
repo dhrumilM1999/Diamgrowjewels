@@ -1,0 +1,92 @@
+<div class="dg dg-band dg-formpage dg-tone-{{ section.settings.tone }}" id="request">
+  <div>
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.text | escape | newline_to_br }}</p>
+    {%- if section.settings.email != blank -%}<p><a class="dg-link" href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a></p>{%- endif -%}
+  </div>
+  {%- form 'contact', id: 'DgContact' -%}
+    {%- if form.posted_successfully? -%}<p class="dg-ok" role="status">{{ section.settings.thanks | escape }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="dg-bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <input type="hidden" name="contact[Request type]" value="{% if section.settings.custom %}Custom order{% else %}Question{% endif %}">
+    <label for="CName">Name</label><input id="CName" name="contact[name]" autocomplete="name" required value="{{ form.name | escape }}">
+    <label for="CEmail">Email</label><input id="CEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+    {%- if section.settings.custom -%}
+      <div class="dg-two">
+        <div><label for="CPiece">Piece</label><select id="CPiece" name="contact[Piece]"><option>Ring</option><option>Earrings</option><option>Necklace or pendant</option><option>Bracelet</option><option>Something else</option></select></div>
+        <div><label for="CStone">Stone</label><select id="CStone" name="contact[Stone]"><option>Lab-grown diamond (CVD)</option><option>Moissanite</option><option>No stone</option><option>Help me choose</option></select></div>
+        <div><label for="CMetal">Metal</label><select id="CMetal" name="contact[Metal]"><option>Sterling silver</option><option>14K gold</option><option>18K gold</option><option>Platinum</option><option>Help me choose</option></select></div>
+        <div><label for="CBudget">Budget (USD)</label><select id="CBudget" name="contact[Budget]"><option>Under $300</option><option>$300 to $1,000</option><option>$1,000 to $2,500</option><option>Over $2,500</option></select></div>
+      </div>
+      <label for="CSize">Ring size or length, if you know it</label><input id="CSize" name="contact[Size or length]">
+    {%- else -%}
+      <label for="COrder">Order number, if you have one</label><input id="COrder" name="contact[Order number]">
+    {%- endif -%}
+    <label for="CBody">{% if section.settings.custom %}Describe your idea{% else %}Message{% endif %}</label><textarea id="CBody" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea>
+    <button class="dg-btn dg-btn-green" type="submit">{% if section.settings.custom %}Ask for a quote{% else %}Send message{% endif %}</button>
+  {%- endform -%}
+</div>
+{% schema %}
+{
+  "name": "DG form",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Write to us"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email to show"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom",
+      "label": "Custom order questions",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "thanks",
+      "label": "Message after sending",
+      "default": "Thank you. Your message is on its way to us."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "blush",
+          "label": "Blush"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DG form"
+    }
+  ]
+}
+{% endschema %}

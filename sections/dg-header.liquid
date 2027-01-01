@@ -1,4 +1,9 @@
-{%- assign menu = section.settings.menu -%}
+{%- liquid
+  assign menu = section.settings.menu
+  if menu == blank or menu.links.size == 0
+    assign menu = linklists['main-menu']
+  endif
+-%}
 {%- if section.settings.announcement != blank -%}
   <p class="dg dg-announce">{{ section.settings.announcement | escape }}</p>
 {%- endif -%}
@@ -8,6 +13,7 @@
     <nav aria-label="Mobile">
       {%- for link in menu.links -%}
         <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- for child in link.links -%}<a class="dg-child" href="{{ child.url }}">{{ child.title | escape }}</a>{%- endfor -%}
       {%- endfor -%}
       <a href="{{ routes.search_url }}">Search</a>
       {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Account</a>{%- endif -%}
@@ -22,7 +28,16 @@
   </a>
   <nav class="dg-nav" aria-label="Main">
     {%- for link in menu.links -%}
-      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- if link.links.size > 0 -%}
+        <details class="dg-drop">
+          <summary>{{ link.title | escape }}</summary>
+          <div>
+            {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title | escape }}</a>{%- endfor -%}
+          </div>
+        </details>
+      {%- else -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
     {%- endfor -%}
   </nav>
   <div class="dg-tools">
@@ -31,6 +46,7 @@
     <a href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a>
   </div>
 </header>
+<script src="{{ 'dg-menu.js' | asset_url }}" defer></script>
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ request.origin | json }}}
 </script>

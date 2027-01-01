@@ -6,9 +6,10 @@
       "type": "dg-footer",
       "settings": {
         "heading": "New pieces, by email",
-        "menu": "main-menu",
+        "menu": "dg-shop",
         "email": "",
-        "note": "All diamonds sold here are laboratory-grown."
+        "note": "Diamonds are laboratory-grown. Moissanite is a separate gemstone, not a diamond.",
+        "help_menu": "dg-help"
       }
     }
   },

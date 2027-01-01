@@ -1,0 +1,16 @@
+# Creates the information pages and the stone and metal collections. Run once: running it again makes copies.
+mutation DiamGrowPagesAndCollections {
+  page_about: pageCreate(page: { title: "About us", handle: "about", templateSuffix: "about", isPublished: true }) { page { handle } userErrors { field message } }
+  page_stones: pageCreate(page: { title: "Lab diamond or moissanite", handle: "stones", templateSuffix: "stones", isPublished: true }) { page { handle } userErrors { field message } }
+  page_metals: pageCreate(page: { title: "Metal guide", handle: "metals", templateSuffix: "metals", isPublished: true }) { page { handle } userErrors { field message } }
+  page_ring_size: pageCreate(page: { title: "Ring size guide", handle: "ring-size", templateSuffix: "ring-size", isPublished: true }) { page { handle } userErrors { field message } }
+  page_custom: pageCreate(page: { title: "Custom orders", handle: "custom", templateSuffix: "custom", isPublished: true }) { page { handle } userErrors { field message } }
+  page_shipping: pageCreate(page: { title: "Shipping and returns", handle: "shipping", templateSuffix: "shipping", isPublished: true }) { page { handle } userErrors { field message } }
+  page_care: pageCreate(page: { title: "Jewelry care", handle: "care", templateSuffix: "care", isPublished: true }) { page { handle } userErrors { field message } }
+  page_faq: pageCreate(page: { title: "Questions and answers", handle: "faq", templateSuffix: "faq", isPublished: true }) { page { handle } userErrors { field message } }
+  collection_lab_grown_diamonds: collectionCreate(input: { title: "Lab-grown diamonds", handle: "lab-grown-diamonds", ruleSet: { appliedDisjunctively: false, rules: [{ column: TAG, relation: EQUALS, condition: "Lab-grown" }] } }) { collection { handle } userErrors { field message } }
+  collection_moissanite: collectionCreate(input: { title: "Moissanite", handle: "moissanite", ruleSet: { appliedDisjunctively: false, rules: [{ column: TAG, relation: EQUALS, condition: "Moissanite" }] } }) { collection { handle } userErrors { field message } }
+  collection_silver: collectionCreate(input: { title: "Sterling silver", handle: "silver", ruleSet: { appliedDisjunctively: false, rules: [{ column: TAG, relation: EQUALS, condition: "Silver" }] } }) { collection { handle } userErrors { field message } }
+  collection_gold: collectionCreate(input: { title: "Gold", handle: "gold", ruleSet: { appliedDisjunctively: false, rules: [{ column: TAG, relation: EQUALS, condition: "Gold" }] } }) { collection { handle } userErrors { field message } }
+  collection_platinum: collectionCreate(input: { title: "Platinum", handle: "platinum", ruleSet: { appliedDisjunctively: false, rules: [{ column: TAG, relation: EQUALS, condition: "Platinum" }] } }) { collection { handle } userErrors { field message } }
+}

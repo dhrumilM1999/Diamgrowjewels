@@ -1,25 +1,27 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "top": {
+      "type": "dg-split",
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
+        "main": true,
+        "heading": "Talk to the workshop",
+        "text": "Questions about a stone, a size or an order all come to us.",
+        "placeholder": "pear",
+        "tone": "green"
       }
     },
     "form": {
-      "type": "contact-form",
+      "type": "dg-form",
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "heading": "Write to us",
+        "text": "Include your order number if you have one. For a new design, the custom order page asks the right questions.",
+        "custom": false,
+        "tone": "white"
       }
     }
   },
   "order": [
-    "main",
+    "top",
     "form"
   ]
 }

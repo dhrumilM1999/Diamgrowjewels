@@ -1,0 +1,18 @@
+# Creates the two menus the theme uses. Run once, after the pages and collections.
+mutation DiamGrowMenus {
+  shop: menuCreate(title: "Shop menu", handle: "dg-shop", items: [
+    { title: "Lab-grown diamonds", type: HTTP, url: "/collections/lab-grown-diamonds" },
+    { title: "Moissanite", type: HTTP, url: "/collections/moissanite" },
+    { title: "Jewelry", type: HTTP, url: "/collections/all", items: [{ title: "Engagement rings", type: HTTP, url: "/collections/engagement-rings" }, { title: "Wedding bands", type: HTTP, url: "/collections/wedding-bands" }, { title: "Earrings", type: HTTP, url: "/collections/earrings" }, { title: "Necklaces", type: HTTP, url: "/collections/necklaces" }, { title: "Gold", type: HTTP, url: "/collections/gold" }, { title: "Sterling silver", type: HTTP, url: "/collections/silver" }, { title: "All jewelry", type: HTTP, url: "/collections/all" }] },
+    { title: "Guides", type: HTTP, url: "/pages/stones", items: [{ title: "Diamond or moissanite", type: HTTP, url: "/pages/stones" }, { title: "Metals", type: HTTP, url: "/pages/metals" }, { title: "Ring size", type: HTTP, url: "/pages/ring-size" }, { title: "Jewelry care", type: HTTP, url: "/pages/care" }] },
+    { title: "Custom orders", type: HTTP, url: "/pages/custom" },
+    { title: "About", type: HTTP, url: "/pages/about" }
+  ]) { menu { handle } userErrors { field message } }
+  help: menuCreate(title: "Help menu", handle: "dg-help", items: [
+    { title: "Contact us", type: HTTP, url: "/pages/contact" },
+    { title: "Shipping and returns", type: HTTP, url: "/pages/shipping" },
+    { title: "Questions", type: HTTP, url: "/pages/faq" },
+    { title: "Ring size", type: HTTP, url: "/pages/ring-size" },
+    { title: "Jewelry care", type: HTTP, url: "/pages/care" }
+  ]) { menu { handle } userErrors { field message } }
+}

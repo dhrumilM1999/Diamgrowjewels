@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "top": {
+      "type": "dg-split",
+      "settings": {
+        "main": true,
+        "heading": "Shipping and returns",
+        "text": "Every order ships insured from India to your US address, with import duties already paid.",
+        "placeholder": "studs",
+        "tone": "green"
+      }
+    },
+    "steps": {
+      "type": "dg-steps",
+      "settings": {
+        "heading": "How delivery works"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "We make your order",
+            "text": "We confirm your size and metal by email before work begins."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "We ship it insured",
+            "text": "You receive a tracking number by email."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Duties are paid",
+            "text": "There is no customs bill at your door."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "You sign for it",
+            "text": "An adult must sign, so choose an address where someone is home."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "table": {
+      "type": "dg-compare",
+      "settings": {
+        "heading": "Returns at a glance",
+        "a": "Can I return it?",
+        "b": "What to do",
+        "c": "",
+        "note": "",
+        "tone": "blush"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Ready-made piece",
+            "a": "Yes, within 30 days of delivery, unworn",
+            "b": "Contact us first; we send the US return address"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Engraved or custom piece",
+            "a": "No, these are final sale",
+            "b": "Contact us if anything arrives wrong"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Damaged or wrong item",
+            "a": "Yes, at our cost",
+            "b": "Send photos within 7 days of delivery"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Wrong ring size",
+            "a": "Ask us about resizing first",
+            "b": "Some designs, such as full eternity bands, cannot be resized"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "faq": {
+      "type": "dg-faq",
+      "settings": {
+        "heading": "Delivery questions"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship outside the United States?",
+            "answer": "Our prices and delivery are set up for US addresses. Write to us before ordering from another country."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "What if the package is lost?",
+            "answer": "It is insured. Tell us as soon as tracking stops moving and we will open a claim."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "When do I get my refund?",
+            "answer": "After the piece arrives back and passes inspection, we refund the original payment method."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3"
+      ]
+    }
+  },
+  "order": [
+    "top",
+    "steps",
+    "table",
+    "faq"
+  ]
+}

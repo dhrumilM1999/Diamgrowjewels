@@ -8,6 +8,8 @@
       {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 50vw, 25vw', widths: '250, 360, 540, 750, 1000' }}
     {%- endif -%}
   </div>
+  {%- capture stone -%}{%- render 'dg-stone', product: product -%}{%- endcapture -%}
+  {%- if stone != blank -%}<p class="dg-stone">{{ stone }}</p>{%- endif -%}
   <h3>{{ product.title | escape }}</h3>
   <p>
     {%- if product.available == false -%}

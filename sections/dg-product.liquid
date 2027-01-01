@@ -47,7 +47,7 @@
       {%- endunless -%}
       {%- if is_ring -%}
         <div class="dg-size">
-          <label for="RingSize">Ring size (US)</label>
+          <label for="RingSize">Ring size (US)</label> <a class="dg-link" href="/pages/ring-size">Find your size</a>
           <select id="RingSize" name="properties[Ring size]" required>
             <option value="">Choose a size</option>
             {%- for size in sizes -%}<option value="{{ size | strip | escape }}">{{ size | strip | escape }}</option>{%- endfor -%}
@@ -63,7 +63,8 @@
     {%- if product.description != blank -%}<div class="dg-rte">{{ product.description }}</div>{%- endif -%}
     <table class="dg-specs">
       <tbody>
-        <tr><th scope="row">Diamond origin</th><td>Laboratory-grown</td></tr>
+        {%- capture stone -%}{%- render 'dg-stone', product: product -%}{%- endcapture -%}
+        {%- if stone != blank -%}<tr><th scope="row">Stone</th><td>{{ stone }}</td></tr>{%- endif -%}
         {%- if specs.color != blank -%}<tr><th scope="row">Color</th><td>{{ specs.color | escape }}</td></tr>{%- endif -%}
         {%- if specs.clarity != blank -%}<tr><th scope="row">Clarity</th><td>{{ specs.clarity | escape }}</td></tr>{%- endif -%}
         {%- if specs.report != blank -%}<tr><th scope="row">Grading report</th><td>{{ specs.report | escape }}</td></tr>{%- endif -%}

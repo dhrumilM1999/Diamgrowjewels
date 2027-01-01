@@ -3,18 +3,18 @@
     "hero": {
       "type": "dg-hero",
       "settings": {
-        "heading": "Diamonds, grown for you",
-        "text": "Lab-grown diamond jewelry, made in India and delivered to your US door with duties already paid.",
+        "heading": "Fine jewelry, straight from the maker",
+        "text": "Lab-grown diamonds and moissanite, set in gold, platinum or sterling silver. Made in India and delivered to your US door with duties paid.",
         "button": "Shop all jewelry",
         "link": "shopify://collections/all",
-        "button_2": "Choose a shape",
-        "link_2": "#shapes"
+        "button_2": "Design your own",
+        "link_2": "/pages/custom"
       }
     },
     "shapes": {
       "type": "dg-shapes",
       "settings": {
-        "heading": "Start with the shape"
+        "heading": "Find your shape"
       },
       "blocks": {
         "shape-1": {
@@ -86,7 +86,7 @@
       "type": "dg-carat",
       "settings": {
         "heading": "See the size before you choose",
-        "text": "Carat measures weight, not width. Move the slider to compare a round lab-grown diamond with a dime from your pocket.",
+        "text": "Carat measures weight, not width. Move the slider to compare a round lab-grown diamond with a dime. Moissanite is lighter, so compare it in millimeters.",
         "button": "Shop round diamonds",
         "link": "/search?type=product&q=round"
       }
@@ -99,28 +99,32 @@
           "type": "category",
           "settings": {
             "title": "Engagement rings",
-            "placeholder": "emerald"
+            "placeholder": "emerald",
+            "collection": "engagement-rings"
           }
         },
         "category-2": {
           "type": "category",
           "settings": {
             "title": "Wedding bands",
-            "placeholder": "band"
+            "placeholder": "band",
+            "collection": "wedding-bands"
           }
         },
         "category-3": {
           "type": "category",
           "settings": {
             "title": "Earrings",
-            "placeholder": "studs"
+            "placeholder": "studs",
+            "collection": "earrings"
           }
         },
         "category-4": {
           "type": "category",
           "settings": {
-            "title": "Bracelets",
-            "placeholder": "tennis"
+            "title": "Necklaces",
+            "placeholder": "pear",
+            "collection": "necklaces"
           }
         }
       },
@@ -182,22 +186,22 @@
         "question-1": {
           "type": "question",
           "settings": {
-            "question": "Is a lab-grown diamond a real diamond?",
-            "answer": "Yes. It is crystallized carbon with the same hardness and optical properties as a mined diamond. The difference is origin: ours are grown in a laboratory, not mined."
+            "question": "Are you really the manufacturer?",
+            "answer": "Yes. Our pieces are made in our workshop in India and sold directly to you."
           }
         },
         "question-2": {
           "type": "question",
           "settings": {
-            "question": "How do I know what I am buying?",
-            "answer": "Center stones come with an IGI grading report that states the diamond is laboratory-grown and lists its cut, color, clarity and carat weight. You can check the report number on IGI's website."
+            "question": "Is moissanite a diamond?",
+            "answer": "No. Moissanite is silicon carbide, a separate gemstone. Every product page names the stone, so you always know which one you are buying."
           }
         },
         "question-3": {
           "type": "question",
           "settings": {
-            "question": "Will it hold its resale value?",
-            "answer": "Plan on little resale value. Lab-grown diamond prices have fallen as supply has grown, so choose a piece because you want to wear it."
+            "question": "Do stones come with a certificate?",
+            "answer": "Some do. When a grading report is included, the product page names the laboratory."
           }
         },
         "question-4": {
@@ -214,15 +218,118 @@
         "question-3",
         "question-4"
       ]
+    },
+    "stones": {
+      "type": "dg-cards",
+      "settings": {
+        "heading": "Choose your stone",
+        "tone": "blush"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Lab-grown diamond",
+            "text": "A real diamond, grown by CVD and not mined. White sparkle and the hardest wear.",
+            "placeholder": "diamond",
+            "button": "Shop lab diamonds",
+            "link": "/collections/lab-grown-diamonds"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Moissanite",
+            "text": "A different gemstone with more rainbow color and a much lower price.",
+            "placeholder": "moissanite",
+            "button": "Shop moissanite",
+            "link": "/collections/moissanite"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2"
+      ]
+    },
+    "metals": {
+      "type": "dg-cards",
+      "settings": {
+        "heading": "Then choose your metal",
+        "tone": "white"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Sterling silver",
+            "text": "Bright, and easy on the budget.",
+            "placeholder": "metal-s",
+            "button": "Shop silver",
+            "link": "/collections/silver"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Yellow gold",
+            "text": "Warm and classic.",
+            "placeholder": "metal-y",
+            "button": "Shop gold",
+            "link": "/collections/gold"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "White gold",
+            "text": "Clean and bright.",
+            "placeholder": "metal-w",
+            "button": "Shop gold",
+            "link": "/collections/gold"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "Rose gold",
+            "text": "Soft pink.",
+            "placeholder": "metal-r",
+            "button": "Shop gold",
+            "link": "/collections/gold"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "custom": {
+      "type": "dg-split",
+      "settings": {
+        "main": false,
+        "heading": "Want it made your way?",
+        "text": "Choose the stone, the metal and the size. We send a drawing and a price before any work begins.",
+        "placeholder": "sketch",
+        "tone": "green",
+        "button": "Start a custom order",
+        "link": "/pages/custom"
+      }
     }
   },
   "order": [
     "hero",
-    "shapes",
+    "stones",
     "products",
-    "carat",
+    "metals",
     "categories",
+    "shapes",
+    "carat",
     "steps",
+    "custom",
     "faq"
   ]
 }

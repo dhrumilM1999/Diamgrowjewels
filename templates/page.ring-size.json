@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "top": {
+      "type": "dg-split",
+      "settings": {
+        "main": true,
+        "heading": "Find your ring size",
+        "text": "Two minutes now saves a resize later. Measure a ring that already fits the same finger.",
+        "placeholder": "metal-w",
+        "tone": "green"
+      }
+    },
+    "tool": {
+      "type": "dg-ring-size",
+      "settings": {
+        "heading": "Measure a ring you own",
+        "text": "Lay the ring flat on a ruler and measure the widest inside distance, edge to edge. Then move the slider."
+      }
+    },
+    "tips": {
+      "type": "dg-steps",
+      "settings": {
+        "heading": "Get a better fit"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Measure in the evening",
+            "text": "Fingers are often smaller in the morning and in the cold."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Check the right hand",
+            "text": "The same finger can differ between your two hands."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Think about width",
+            "text": "Bands wider than 6 mm feel tighter. Consider half a size up."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Still unsure?",
+            "text": "Choose “I am not sure” on the product page and we will email you before work begins."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    }
+  },
+  "order": [
+    "top",
+    "tool",
+    "tips"
+  ]
+}

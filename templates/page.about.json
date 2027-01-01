@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "top": {
+      "type": "dg-split",
+      "settings": {
+        "main": true,
+        "heading": "We make what we sell",
+        "text": "DiamGrow Jewels is a jewelry manufacturer in India. We set lab-grown diamonds and moissanite in gold, platinum and sterling silver, and ship directly to customers in the United States.",
+        "placeholder": "loose",
+        "tone": "green",
+        "button": "See the jewelry",
+        "link": "shopify://collections/all"
+      }
+    },
+    "how": {
+      "type": "dg-cards",
+      "settings": {
+        "heading": "How a piece is made",
+        "tone": "white"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Stone",
+            "text": "We match the stone to the order by type, shape, size and color.",
+            "placeholder": "diamond"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Drawing",
+            "text": "The setting is drawn around the exact size of the stone and your finger.",
+            "placeholder": "sketch"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Metal",
+            "text": "The piece is cast in your metal, then filed and polished.",
+            "placeholder": "metal-y"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "Setting",
+            "text": "The stone is set, and the finished piece is checked before it ships.",
+            "placeholder": "round"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "why": {
+      "type": "dg-split",
+      "settings": {
+        "main": false,
+        "heading": "What buying from the maker changes",
+        "text": "You can ask for a different metal, size or stone, because the workshop is ours. Your questions go to the people doing the work. No reseller sits between you and the workshop.",
+        "placeholder": "band",
+        "tone": "mist",
+        "flip": true
+      }
+    },
+    "cta": {
+      "type": "dg-split",
+      "settings": {
+        "main": false,
+        "heading": "Want it made your way?",
+        "text": "Choose the stone, the metal and the size. We send a drawing and a price before any work begins.",
+        "placeholder": "sketch",
+        "tone": "green",
+        "button": "Start a custom order",
+        "link": "/pages/custom"
+      }
+    }
+  },
+  "order": [
+    "top",
+    "how",
+    "why",
+    "cta"
+  ]
+}

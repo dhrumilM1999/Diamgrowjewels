@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none" stroke="#f0c5bf" stroke-width="4" stroke-linejoin="round" font-family="Arial,sans-serif" font-size="30">
+<path d="M0 150h900M0 300h900M0 450h900M0 600h900M0 750h900M150 0v900M300 0v900M450 0v900M600 0v900M750 0v900" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<circle cx="450" cy="570" r="220"/><circle cx="450" cy="570" r="186"/>
+<path d="M330 205h240l48 48-168 122-168-122zM282 253h336M330 205l42 48 78-48 78 48 42-48M372 253l78 122 78-122"/>
+<path d="M290 236l116 118M610 236L494 354M400 356h100"/>
+<path d="M264 570h372M264 556v28M636 556v28M282 150h336M282 136v28M618 136v28M730 205v170M716 205h28M716 375h28" stroke="#fff" stroke-width="3"/>
+<g fill="#fff" stroke="none" text-anchor="middle"><text x="450" y="552">inside diameter</text><text x="450" y="126">stone width, mm</text><text x="782" y="300" transform="rotate(90 782 300)">setting height</text></g></svg>

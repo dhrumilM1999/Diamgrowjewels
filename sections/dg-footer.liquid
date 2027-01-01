@@ -19,6 +19,7 @@
   <nav aria-label="Help">
     <h3>Help</h3>
     {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>{%- endif -%}
+    {%- for link in section.settings.help_menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
     {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}
   </nav>
   <p class="dg-legal">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ section.settings.note | escape }}</p>
@@ -31,6 +32,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Newsletter heading" },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "link_list", "id": "help_menu", "label": "Help menu", "default": "footer" },
     { "type": "text", "id": "email", "label": "Support email" },
     { "type": "textarea", "id": "note", "label": "Disclosure line" }
   ]

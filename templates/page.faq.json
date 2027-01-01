@@ -1,0 +1,103 @@
+{
+  "sections": {
+    "top": {
+      "type": "dg-split",
+      "settings": {
+        "main": true,
+        "heading": "Questions and answers",
+        "text": "Straight answers about stones, metals, orders and delivery.",
+        "placeholder": "loose",
+        "tone": "green"
+      }
+    },
+    "stones": {
+      "type": "dg-faq",
+      "settings": {
+        "heading": "Stones and metals"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you sell natural diamonds?",
+            "answer": "No. Our diamonds are laboratory-grown, and our moissanite is laboratory-made."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Is CVD a real diamond?",
+            "answer": "Yes. CVD is one of two common ways to grow a diamond. The result is a diamond that was grown, not mined."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Is moissanite a fake diamond?",
+            "answer": "No. It is its own gemstone. We never describe it as a diamond."
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Do stones come with a certificate?",
+            "answer": "Some do. When a grading report is included, the product page names the laboratory."
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Is your gold solid?",
+            "answer": "Products described as 14K or 18K gold are solid gold. Plated pieces are described as plated."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ]
+    },
+    "orders": {
+      "type": "dg-faq",
+      "settings": {
+        "heading": "Orders"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Are you the manufacturer?",
+            "answer": "Yes. We make our jewelry in India and sell it directly."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change a design?",
+            "answer": "Yes. Use the custom order page and include the product name."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I cancel?",
+            "answer": "Write to us quickly. We can cancel before work on your piece begins."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3"
+      ]
+    }
+  },
+  "order": [
+    "top",
+    "stones",
+    "orders"
+  ]
+}

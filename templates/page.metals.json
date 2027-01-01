@@ -1,0 +1,187 @@
+{
+  "sections": {
+    "top": {
+      "type": "dg-split",
+      "settings": {
+        "main": true,
+        "heading": "Silver, gold or platinum",
+        "text": "The metal decides how a piece wears, how much care it needs and a good part of its price.",
+        "placeholder": "metal-y",
+        "tone": "green"
+      }
+    },
+    "colors": {
+      "type": "dg-cards",
+      "settings": {
+        "heading": "How they look",
+        "tone": "white"
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Yellow gold",
+            "text": "A warm, classic color.",
+            "placeholder": "metal-y"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "White gold",
+            "text": "Bright white from a rhodium finish that can be renewed.",
+            "placeholder": "metal-w"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Rose gold",
+            "text": "Pink from added copper.",
+            "placeholder": "metal-r"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "Sterling silver",
+            "text": "Bright white, and the lowest price.",
+            "placeholder": "metal-s"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "table": {
+      "type": "dg-compare",
+      "settings": {
+        "heading": "Which one suits you?",
+        "a": "Sterling silver",
+        "b": "14K gold",
+        "c": "Platinum",
+        "note": "",
+        "tone": "mist"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Stamp",
+            "a": "925",
+            "b": "14K or 585",
+            "c": "950"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Precious metal content",
+            "a": "92.5% silver",
+            "b": "About 58.5% gold",
+            "c": "95% platinum"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Daily wear",
+            "a": "Softer; scratches and bends more easily",
+            "b": "Strong and practical",
+            "c": "Very durable; develops a soft patina"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Care",
+            "a": "Can tarnish; polish it now and then",
+            "b": "Little care; white gold may need new rhodium",
+            "c": "Little care"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Good for",
+            "a": "Fashion pieces and smaller budgets",
+            "b": "Engagement rings and daily wear",
+            "c": "Heirloom pieces"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5"
+      ]
+    },
+    "faq": {
+      "type": "dg-faq",
+      "settings": {
+        "heading": "Good to know"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Is gold-plated silver the same as gold?",
+            "answer": "No. It is silver with a thin layer of gold that wears away with time. If a piece is plated, its product page says so. Solid gold is the same alloy all the way through."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Why choose 14K over 18K?",
+            "answer": "14K has less gold and more strengthening metal, so it costs less and resists wear better. 18K has a richer color."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I have any design in another metal?",
+            "answer": "Often, yes. Send a custom order request with the product name and the metal you want."
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "I have a nickel allergy. What should I choose?",
+            "answer": "Ask us about the exact alloy before you order. Platinum is usually a safe choice."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4"
+      ]
+    },
+    "cta": {
+      "type": "dg-split",
+      "settings": {
+        "main": false,
+        "heading": "Want it made your way?",
+        "text": "Choose the stone, the metal and the size. We send a drawing and a price before any work begins.",
+        "placeholder": "sketch",
+        "tone": "green",
+        "button": "Start a custom order",
+        "link": "/pages/custom"
+      }
+    }
+  },
+  "order": [
+    "top",
+    "colors",
+    "table",
+    "faq",
+    "cta"
+  ]
+}
