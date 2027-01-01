@@ -7,7 +7,7 @@
         "heading": "Shipping and returns",
         "text": "Every order ships insured from India to your US address, with import duties already paid.",
         "placeholder": "studs",
-        "tone": "green"
+        "tone": "dark"
       }
     },
     "steps": {
@@ -60,7 +60,7 @@
         "b": "What to do",
         "c": "",
         "note": "",
-        "tone": "blush"
+        "tone": "sand"
       },
       "blocks": {
         "row-1": {

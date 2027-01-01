@@ -7,7 +7,7 @@
       <input id="Carat-{{ section.id }}" type="range" min="0.5" max="4" step="0.25" value="1.5">
       <output for="Carat-{{ section.id }}"><b data-ct>1.50 ct</b> <span data-mm>about 7.4 mm across</span></output>
     </dg-carat>
-    <a class="dg-btn dg-btn-green" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>
+    <a class="dg-btn dg-btn-dark" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>
   </div>
   <div class="dg-scale" style="--mm:7.4">
     <img src="{{ 'dg-cut0.webp' | asset_url }}" alt="Round diamond drawn to scale beside a US dime" width="480" height="480" loading="lazy">

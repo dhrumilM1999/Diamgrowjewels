@@ -29,7 +29,7 @@
           {%- endfor -%}
         </select>
       </div>
-      <noscript><button class="dg-btn dg-btn-green" type="submit">Apply</button></noscript>
+      <noscript><button class="dg-btn dg-btn-dark" type="submit">Apply</button></noscript>
     </form>
   </dg-filters>
   <p class="dg-count" role="status">
@@ -44,7 +44,7 @@
     </ul>
   {%- else -%}
     <p class="dg-empty">Nothing matches yet. Clear the filters, or look at all our jewelry.</p>
-    <a class="dg-btn dg-btn-green" href="{{ routes.all_products_collection_url }}">Shop all jewelry</a>
+    <a class="dg-btn dg-btn-dark" href="{{ routes.all_products_collection_url }}">Shop all jewelry</a>
   {%- endif -%}
   {%- render 'dg-pages', paginate: paginate -%}
 </div>

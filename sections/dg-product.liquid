@@ -55,7 +55,7 @@
           </select>
         </div>
       {%- endif -%}
-      <button class="dg-btn dg-btn-green dg-add" type="submit" name="add"{% unless current.available %} disabled{% endunless %}>
+      <button class="dg-btn dg-btn-dark dg-add" type="submit" name="add"{% unless current.available %} disabled{% endunless %}>
         {%- if current.available -%}Add to bag{%- else -%}Sold out{%- endif -%}
       </button>
       {%- if form.errors -%}<p role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}

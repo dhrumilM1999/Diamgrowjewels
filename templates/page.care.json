@@ -7,7 +7,7 @@
         "heading": "Keep it bright",
         "text": "Most jewelry looks dull because of soap and lotion, not damage. Five minutes of cleaning brings it back.",
         "placeholder": "tennis",
-        "tone": "green"
+        "tone": "dark"
       }
     },
     "steps": {
@@ -60,7 +60,7 @@
         "b": "Avoid",
         "c": "",
         "note": "",
-        "tone": "mist"
+        "tone": "light"
       },
       "blocks": {
         "row-1": {

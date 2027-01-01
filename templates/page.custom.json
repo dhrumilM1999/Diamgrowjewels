@@ -7,7 +7,7 @@
         "heading": "Made for you, by our workshop",
         "text": "Send a sketch, a photo or just an idea. We reply with a drawing and a price in US dollars.",
         "placeholder": "sketch",
-        "tone": "green",
+        "tone": "dark",
         "button": "Send your idea",
         "link": "#request"
       }
@@ -61,7 +61,7 @@
         "text": "To share pictures, reply to our email after you send this form.\nCustom pieces are final sale, so we confirm every detail with you first.",
         "custom": true,
         "thanks": "Thank you. We will reply by email with questions or a price.",
-        "tone": "blush"
+        "tone": "sand"
       }
     }
   },

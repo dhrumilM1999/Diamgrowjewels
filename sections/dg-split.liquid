@@ -9,7 +9,7 @@
   <div class="dg-split-text">
     {%- if section.settings.main -%}<h1>{{ section.settings.heading | escape }}</h1>{%- else -%}<h2>{{ section.settings.heading | escape }}</h2>{%- endif -%}
     <p>{{ section.settings.text | escape | newline_to_br }}</p>
-    {%- if section.settings.button != blank -%}<a class="dg-btn{% if section.settings.tone != 'green' %} dg-btn-green{% endif %}" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+    {%- if section.settings.button != blank -%}<a class="dg-btn{% if section.settings.tone != 'dark' %} dg-btn-dark{% endif %}" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>{%- endif -%}
   </div>
   <div class="dg-split-img">
     {%- render 'dg-img', image: section.settings.image, fallback: file, alt: '', size: 900, sizes: '(max-width: 749px) 100vw, 50vw', eager: section.settings.main -%}
@@ -50,19 +50,19 @@
       "type": "select",
       "id": "tone",
       "label": "Background",
-      "default": "green",
+      "default": "dark",
       "options": [
         {
-          "value": "green",
-          "label": "Green"
+          "value": "dark",
+          "label": "Walnut"
         },
         {
-          "value": "blush",
-          "label": "Blush"
+          "value": "sand",
+          "label": "Sand"
         },
         {
-          "value": "mist",
-          "label": "Mist"
+          "value": "light",
+          "label": "Linen"
         },
         {
           "value": "white",

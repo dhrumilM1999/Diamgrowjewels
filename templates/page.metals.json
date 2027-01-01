@@ -7,7 +7,7 @@
         "heading": "Silver, gold or platinum",
         "text": "The metal decides how a piece wears, how much care it needs and a good part of its price.",
         "placeholder": "metal-y",
-        "tone": "green"
+        "tone": "dark"
       }
     },
     "colors": {
@@ -65,7 +65,7 @@
         "b": "14K gold",
         "c": "Platinum",
         "note": "",
-        "tone": "mist"
+        "tone": "light"
       },
       "blocks": {
         "row-1": {
@@ -171,7 +171,7 @@
         "heading": "Want it made your way?",
         "text": "Choose the stone, the metal and the size. We send a drawing and a price before any work begins.",
         "placeholder": "sketch",
-        "tone": "green",
+        "tone": "dark",
         "button": "Start a custom order",
         "link": "/pages/custom"
       }

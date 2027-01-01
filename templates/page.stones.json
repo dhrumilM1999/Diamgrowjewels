@@ -7,14 +7,14 @@
         "heading": "Lab-grown diamond or moissanite?",
         "text": "Both are made in a laboratory and both suit daily wear. They are two different stones, with different sparkle and very different prices. We sell both, so we have no reason to push one.",
         "placeholder": "diamond",
-        "tone": "green"
+        "tone": "dark"
       }
     },
     "pair": {
       "type": "dg-cards",
       "settings": {
         "heading": "The same cut in each stone",
-        "tone": "blush"
+        "tone": "sand"
       },
       "blocks": {
         "card-1": {

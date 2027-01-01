@@ -22,7 +22,7 @@
       <label for="COrder">Order number, if you have one</label><input id="COrder" name="contact[Order number]">
     {%- endif -%}
     <label for="CBody">{% if section.settings.custom %}Describe your idea{% else %}Message{% endif %}</label><textarea id="CBody" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea>
-    <button class="dg-btn dg-btn-green" type="submit">{% if section.settings.custom %}Ask for a quote{% else %}Send message{% endif %}</button>
+    <button class="dg-btn dg-btn-dark" type="submit">{% if section.settings.custom %}Ask for a quote{% else %}Send message{% endif %}</button>
   {%- endform -%}
 </div>
 {% schema %}
@@ -65,16 +65,16 @@
       "default": "white",
       "options": [
         {
-          "value": "green",
-          "label": "Green"
+          "value": "dark",
+          "label": "Walnut"
         },
         {
-          "value": "blush",
-          "label": "Blush"
+          "value": "sand",
+          "label": "Sand"
         },
         {
-          "value": "mist",
-          "label": "Mist"
+          "value": "light",
+          "label": "Linen"
         },
         {
           "value": "white",

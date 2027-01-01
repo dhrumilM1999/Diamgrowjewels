@@ -223,7 +223,7 @@
       "type": "dg-cards",
       "settings": {
         "heading": "Choose your stone",
-        "tone": "blush"
+        "tone": "sand"
       },
       "blocks": {
         "card-1": {
@@ -314,7 +314,7 @@
         "heading": "Want it made your way?",
         "text": "Choose the stone, the metal and the size. We send a drawing and a price before any work begins.",
         "placeholder": "sketch",
-        "tone": "green",
+        "tone": "dark",
         "button": "Start a custom order",
         "link": "/pages/custom"
       }
